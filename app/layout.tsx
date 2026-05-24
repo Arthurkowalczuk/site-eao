@@ -1,0 +1,26 @@
+import type { Metadata } from "next";
+import "./globals.css";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+
+export const metadata: Metadata = {
+  title: "Escola Estadual Ernesto Alves de Oliveira",
+  description:
+    "Site institucional da Escola Estadual de Ensino Médio Ernesto Alves de Oliveira, em Santa Cruz do Sul/RS.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="pt-BR" data-scroll-behavior="smooth">
+      <body>
+        <Navbar />
+        <main>{children}</main>
+        <Footer />
+      </body>
+    </html>
+  );
+}
