@@ -6,28 +6,14 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const menuItems = [
-  { name: "A Escola", href: "/sobre", hasChevron: true },
-  { name: "Ensino", href: "/ensino", hasChevron: true },
-  { name: "Estudantes", href: "/estudantes", hasChevron: true },
+  { name: "A Escola", href: "/sobre" },
+  { name: "Ensino", href: "/ensino" },
+  { name: "Estudantes", href: "/estudantes" },
+  { name: "Cardápio", href: "/cardapio" },
   { name: "Comunidade", href: "/comunidade" },
   { name: "Notícias", href: "/noticias" },
   { name: "Contato", href: "/contato" },
 ];
-
-function Chevron() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="h-3.5 w-3.5"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeWidth="2.5"
-    >
-      <path strokeLinecap="round" strokeLinejoin="round" d="m6 9 6 6 6-6" />
-    </svg>
-  );
-}
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -85,7 +71,6 @@ export default function Navbar() {
                 ].join(" ")}
               >
                 {item.name}
-                {item.hasChevron ? <Chevron /> : null}
               </Link>
             );
           })}
@@ -140,7 +125,6 @@ export default function Navbar() {
                   ].join(" ")}
                 >
                   {item.name}
-                  {item.hasChevron ? <Chevron /> : null}
                 </Link>
               );
             })}

@@ -64,10 +64,10 @@ const features = [
 ];
 
 const heroStats = [
-  { icon: "star" as const, value: "+60", title: "Anos de história", text: "Transformando vidas desde 1956" },
-  { icon: "people" as const, value: "+3.000", title: "Alunos formados", text: "Jovens preparados para o futuro" },
-  { icon: "badge" as const, value: "100%", title: "Compromisso", text: "Educação pública de qualidade" },
-  { icon: "infinity" as const, value: "", title: "Possibilidades", text: "Para construir um futuro melhor" },
+  { icon: "star" as const, value: "1954", title: "Criação oficial", text: "Decreto Estadual nº 5.091" },
+  { icon: "people" as const, value: "104", title: "Primeiros estudantes", text: "Atividades iniciadas em 1956" },
+  { icon: "book" as const, value: "2", title: "Etapas de ensino", text: "Fundamental e Ensino Médio" },
+  { icon: "clock" as const, value: "3", title: "Turnos", text: "Manhã, tarde e noite" },
 ];
 
 const contacts = [
@@ -84,40 +84,43 @@ const aboutPoints = [
 ];
 
 const impactStats = [
-  { icon: "people" as const, value: "+650", label: "Estudantes" },
-  { icon: "teacher" as const, value: "+50", label: "Professores" },
-  { icon: "book" as const, value: "+20", label: "Cursos e projetos" },
-  { icon: "calendar" as const, value: "+68", label: "Anos de história" },
+  { icon: "calendar" as const, value: "70", label: "Anos de história" },
+  { icon: "people" as const, value: "104", label: "Estudantes em 1956" },
+  { icon: "book" as const, value: "2", label: "Etapas de ensino" },
+  { icon: "clock" as const, value: "3", label: "Turnos de atendimento" },
 ];
 
-const news = [
+const highlights = [
   {
-    tag: "Evento",
-    title: "Feira de Ciências 2026",
-    date: "15 maio, 2026",
-    text: "Projetos de pesquisa, criatividade e protagonismo estudantil em exposição para a comunidade.",
+    tag: "Alimentação",
+    title: "Cardápio escolar 2026",
+    meta: "Consulta para estudantes",
+    text: "Veja as refeições previstas para cada dia do ciclo de cinco semanas.",
     image: "/escola.jpeg",
+    href: "/cardapio",
   },
   {
-    tag: "Aviso",
-    title: "Matrículas e rematrículas",
-    date: "10 maio, 2026",
-    text: "Acompanhe prazos, documentos e orientações oficiais da secretaria escolar.",
+    tag: "Institucional",
+    title: "70 anos de história",
+    meta: "Desde 26 de março de 1956",
+    text: "Conheça os marcos, a missão e os valores que formam a identidade da escola.",
     image: "/escola.png",
+    href: "/sobre",
   },
   {
-    tag: "Conquista",
-    title: "Projetos em destaque",
-    date: "05 maio, 2026",
-    text: "Atividades pedagógicas integram sala de aula, comunidade e formação humana.",
+    tag: "Ensino",
+    title: "Fundamental e Ensino Médio",
+    meta: "Manhã, tarde e noite",
+    text: "Confira as modalidades e os setores que apoiam a rotina de aprendizagem.",
     image: "/escola.jpeg",
+    href: "/ensino",
   },
 ];
 
-const events = [
-  { date: "24/05", title: "Conselho de classe" },
-  { date: "31/05", title: "Reunião de pais" },
-  { date: "07/06", title: "Mostra cultural" },
+const quickLinks = [
+  { marker: "2026", title: "Cardápio escolar", href: "/cardapio" },
+  { marker: "70 anos", title: "História da escola", href: "/sobre" },
+  { marker: "Contato", title: "Secretaria escolar", href: "/contato" },
 ];
 
 function Icon({ name, className = "h-8 w-8" }: { name: IconName; className?: string }) {
@@ -221,7 +224,7 @@ export default function Home() {
               futuro que <span className="hero-word block text-[#43874c]">inspira.</span>
             </h1>
             <p className="mt-6 max-w-[470px] text-base leading-7 text-slate-800">
-              Há mais de 60 anos formando cidadãos conscientes, críticos e
+              Há 70 anos formando cidadãos conscientes, críticos e
               preparados para os desafios do amanhã.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -236,7 +239,7 @@ export default function Home() {
                 href="/contato"
                 className="btn-lift inline-flex items-center justify-center rounded-md border border-[#0b3f2e]/30 bg-white/45 px-6 py-[13px] text-sm font-black uppercase text-[#0b3f2e] backdrop-blur transition hover:bg-white"
               >
-                Matrículas abertas
+                Fale com a secretaria
               </Link>
             </div>
             <div className="mt-8 grid max-w-[520px] grid-cols-3 gap-2 sm:gap-3">
@@ -337,29 +340,27 @@ export default function Home() {
             ))}
           </div>
 
-          <form className="flex flex-col justify-center rounded-md border border-white/10 bg-white/[0.04] p-5">
-            <label className="text-sm font-black uppercase" htmlFor="newsletter">
-              Fique por dentro
-            </label>
-            <p className="mt-2 text-sm leading-5 text-white/72">
-              Receba novidades e informações sobre eventos e matrículas.
-            </p>
-            <div className="mt-5 flex rounded-full bg-white p-1 ring-1 ring-white/10 focus-within:ring-2 focus-within:ring-[#8fbd58]">
-              <input
-                id="newsletter"
-                type="email"
-                placeholder="Seu e-mail"
-                className="min-w-0 flex-1 bg-transparent px-4 text-sm text-emerald-950 outline-none placeholder:text-slate-500"
-              />
-              <button
-                type="submit"
-                aria-label="Enviar e-mail"
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#43874c] text-white transition hover:bg-[#1f1f1f]"
-              >
-                <ArrowIcon />
-              </button>
+          <div className="flex flex-col justify-center rounded-md border border-white/10 bg-white/[0.04] p-5">
+            <div className="flex items-center gap-3">
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-[#8fbd58] text-[#062e22]">
+                <Icon name="calendar" className="h-6 w-6" />
+              </span>
+              <div>
+                <p className="text-sm font-black uppercase">Cardápio escolar</p>
+                <p className="mt-1 text-xs text-white/60">Consulta rápida para estudantes</p>
+              </div>
             </div>
-          </form>
+            <p className="mt-4 text-sm leading-6 text-white/72">
+              Veja o que será servido em cada dia do ciclo de 2026.
+            </p>
+            <Link
+              href="/cardapio"
+              className="mt-5 inline-flex min-h-11 items-center justify-between rounded-md bg-white px-4 text-sm font-black text-[#0b3f2e] transition hover:bg-[#8fbd58]"
+            >
+              Consultar agora
+              <ArrowIcon />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -467,17 +468,17 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mb-9 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <h2 className="text-3xl font-black uppercase text-slate-950">Novidades e eventos</h2>
+              <h2 className="text-3xl font-black uppercase text-slate-950">Destaques da escola</h2>
               <div className="mt-3 h-1 w-20 rounded-full bg-[#43874c]" />
             </div>
             <Link href="/noticias" className="inline-flex items-center gap-3 text-sm font-black uppercase text-[#0b3f2e]">
-              Ver todas as notícias <ArrowIcon />
+              Ver informações úteis <ArrowIcon />
             </Link>
           </div>
 
           <div className="grid gap-6 lg:grid-cols-[1fr_280px]">
             <div className="grid gap-5 md:grid-cols-3">
-              {news.map((item) => (
+              {highlights.map((item) => (
                 <article key={item.title} className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
                   <div className="relative h-44">
                     <Image src={item.image} alt="" fill sizes="(max-width: 1024px) 100vw, 28vw" className="object-cover" />
@@ -486,11 +487,11 @@ export default function Home() {
                     </span>
                   </div>
                   <div className="p-5">
-                    <p className="text-[11px] font-black uppercase text-slate-500">{item.date}</p>
+                    <p className="text-[11px] font-black uppercase text-slate-500">{item.meta}</p>
                     <h3 className="mt-2 text-xl font-black text-slate-950">{item.title}</h3>
                     <p className="mt-3 text-sm leading-6 text-slate-600">{item.text}</p>
-                    <Link href="/noticias" className="mt-5 inline-flex items-center gap-2 text-sm font-black text-[#0b3f2e]">
-                      Leia mais <ArrowIcon />
+                    <Link href={item.href} className="mt-5 inline-flex items-center gap-2 text-sm font-black text-[#0b3f2e]">
+                      Acessar <ArrowIcon />
                     </Link>
                   </div>
                 </article>
@@ -501,29 +502,35 @@ export default function Home() {
               <div className="rounded-lg bg-[#0b3f2e] p-5 text-white shadow-sm">
                 <div className="flex items-center gap-3">
                   <Icon name="calendar" className="h-6 w-6" />
-                  <h3 className="font-black uppercase">Calendário escolar</h3>
+                  <h3 className="font-black uppercase">Acesso rápido</h3>
                 </div>
-                <p className="mt-5 text-xs font-black uppercase text-[#8fbd58]">Próximos eventos</p>
+                <p className="mt-5 text-xs font-black uppercase text-[#8fbd58]">Informações úteis</p>
                 <div className="mt-3 grid gap-3">
-                  {events.map((event) => (
-                    <div key={event.date} className="flex items-center justify-between border-b border-white/15 pb-2 last:border-b-0 last:pb-0">
-                      <span className="text-sm font-black">{event.date}</span>
-                      <span className="text-sm text-white/75">{event.title}</span>
-                    </div>
+                  {quickLinks.map((item) => (
+                    <Link
+                      key={item.title}
+                      href={item.href}
+                      className="flex items-center justify-between gap-3 border-b border-white/15 pb-3 text-sm last:border-b-0 last:pb-0"
+                    >
+                      <span className="font-black text-[#b7d889]">{item.marker}</span>
+                      <span className="text-right text-white/75">{item.title}</span>
+                    </Link>
                   ))}
                 </div>
                 <Link href="/estudantes" className="mt-5 block rounded-md bg-white px-4 py-3 text-center text-xs font-black uppercase text-[#0b3f2e]">
-                  Ver calendário completo
+                  Área dos estudantes
                 </Link>
               </div>
 
               <div className="relative overflow-hidden rounded-lg bg-[#0b3f2e] p-5 text-white shadow-sm">
                 <Image src="/escola.jpeg" alt="" fill sizes="280px" className="object-cover opacity-25" />
                 <div className="relative">
-                  <h3 className="font-black uppercase">Portal do aluno</h3>
-                  <p className="mt-2 text-sm leading-6 text-white/75">Acesse notas, materiais e comunicados em um só lugar.</p>
-                  <Link href="/estudantes" className="mt-5 inline-flex items-center gap-2 rounded-md border border-white/25 px-4 py-2 text-xs font-black uppercase">
-                    Acessar portal <ArrowIcon />
+                  <h3 className="font-black uppercase">Cardápio escolar</h3>
+                  <p className="mt-2 text-sm leading-6 text-white/75">
+                    Consulte pelo celular o que será servido em cada dia.
+                  </p>
+                  <Link href="/cardapio" className="mt-5 inline-flex items-center gap-2 rounded-md border border-white/25 px-4 py-2 text-xs font-black uppercase">
+                    Ver cardápio <ArrowIcon />
                   </Link>
                 </div>
               </div>

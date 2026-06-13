@@ -35,6 +35,33 @@ export default function Estudantes() {
         </div>
       </section>
 
+      <section className="border-b border-[#0b3f2e]/10 bg-white py-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="grid overflow-hidden rounded-lg bg-[#062e22] text-white shadow-[0_18px_45px_rgba(6,46,34,0.16)] lg:grid-cols-[1fr_auto] lg:items-center">
+            <div className="p-6 sm:p-8">
+              <p className="text-xs font-black uppercase tracking-[0.14em] text-[#8fbd58]">
+                Alimentação escolar
+              </p>
+              <h2 className="mt-3 max-w-2xl text-3xl font-black leading-tight">
+                Veja o que será servido em cada dia do cardápio.
+              </h2>
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-white/70">
+                Consulte as cinco semanas do ciclo de 2026 em uma página feita
+                para funcionar bem no celular.
+              </p>
+            </div>
+            <div className="border-t border-white/10 p-5 lg:border-l lg:border-t-0 lg:p-8">
+              <Link
+                href="/cardapio"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-[#8fbd58] px-6 text-sm font-black uppercase text-[#062e22] transition hover:bg-white lg:w-auto"
+              >
+                Consultar cardápio
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="py-16">
         <div className="mx-auto grid max-w-7xl gap-5 px-4 sm:px-6 lg:grid-cols-4">
           {guidance.map((item) => (

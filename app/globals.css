@@ -230,21 +230,31 @@ p {
 .inner-hero {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 14% 18%, rgba(67, 135, 76, 0.38) 0 16%, rgba(67, 135, 76, 0) 38%),
-    linear-gradient(135deg, #062e22 0%, #0b3f2e 58%, #062e22 100%);
+  background-image: url("/escola.png");
+  background-position: center 52%;
+  background-size: cover;
   color: white;
   padding: 4.75rem 0 4.5rem;
 }
 
-.inner-hero::after {
+.inner-hero::before {
   position: absolute;
-  inset: auto -4rem -8rem auto;
-  width: 24rem;
-  height: 24rem;
+  inset: 0;
   content: "";
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(6, 46, 34, 0.88);
+}
+
+.menu-hero {
+  background-image: url("/escola.jpeg");
+  background-position: center 58%;
+  background-size: cover;
+}
+
+.menu-hero::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: rgba(6, 46, 34, 0.9);
 }
 
 @media (max-width: 640px) {

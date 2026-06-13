@@ -6,6 +6,7 @@ const links = [
   { label: "A Escola", href: "/sobre" },
   { label: "Ensino", href: "/ensino" },
   { label: "Estudantes", href: "/estudantes" },
+  { label: "Cardápio escolar", href: "/cardapio" },
   { label: "Comunidade", href: "/comunidade" },
   { label: "Contato", href: "/contato" },
 ];
@@ -107,28 +108,26 @@ export default function Footer() {
         </div>
 
         <div>
-          <h2 className="text-sm font-black uppercase">Newsletter</h2>
+          <h2 className="text-sm font-black uppercase">Para estudantes</h2>
           <p className="mt-4 text-sm leading-6 text-white/70">
-            Receba novidades e comunicados da escola.
+            Consulte rapidamente a rotina e a alimentação escolar.
           </p>
-          <form className="mt-5 flex rounded-md border border-white/15 bg-white/[0.06] p-1 focus-within:border-[#8fbd58]">
-            <label className="sr-only" htmlFor="footer-email">
-              Seu melhor e-mail
-            </label>
-            <input
-              id="footer-email"
-              type="email"
-              placeholder="Seu melhor e-mail"
-              className="min-w-0 flex-1 bg-transparent px-3 text-sm text-white outline-none placeholder:text-white/45"
-            />
-            <button
-              type="submit"
-              className="grid h-10 w-12 shrink-0 place-items-center rounded-md bg-[#43874c] text-white"
-              aria-label="Enviar e-mail"
+          <div className="mt-5 grid gap-2">
+            <Link
+              href="/cardapio"
+              className="inline-flex min-h-11 items-center justify-between rounded-md bg-[#43874c] px-4 text-sm font-black text-white transition hover:bg-white hover:text-[#062e22]"
             >
+              Ver cardápio
               <ArrowIcon />
-            </button>
-          </form>
+            </Link>
+            <Link
+              href="/estudantes"
+              className="inline-flex min-h-11 items-center justify-between rounded-md border border-white/15 px-4 text-sm font-black text-white/80 transition hover:bg-white/10 hover:text-white"
+            >
+              Área dos estudantes
+              <ArrowIcon />
+            </Link>
+          </div>
         </div>
       </div>
 
