@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
-import { join, relative, sep } from "node:path";
+import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import ts from "typescript";
@@ -12,13 +12,26 @@ function read(path) {
   return readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 }
 
-function parseTsx(path) {
+function scriptKind(path) {
+  switch (extname(path).toLowerCase()) {
+    case ".js":
+      return ts.ScriptKind.JS;
+    case ".jsx":
+      return ts.ScriptKind.JSX;
+    case ".tsx":
+      return ts.ScriptKind.TSX;
+    default:
+      throw new Error(`Unsupported UI source extension: ${path}`);
+  }
+}
+
+function parseSource(path) {
   return ts.createSourceFile(
     path,
     read(path),
     ts.ScriptTarget.Latest,
     true,
-    ts.ScriptKind.TSX,
+    scriptKind(path),
   );
 }
 
@@ -28,6 +41,21 @@ function findNode(node, predicate) {
   }
 
   return ts.forEachChild(node, (child) => findNode(child, predicate));
+}
+
+function findNodes(root, predicate) {
+  const matches = [];
+
+  function visit(node) {
+    if (predicate(node)) {
+      matches.push(node);
+    }
+
+    ts.forEachChild(node, visit);
+  }
+
+  visit(root);
+  return matches;
 }
 
 function unwrapExpression(expression) {
@@ -42,6 +70,52 @@ function unwrapExpression(expression) {
   }
 
   return current;
+}
+
+function hasModifier(node, kind) {
+  return node.modifiers?.some((modifier) => modifier.kind === kind) ?? false;
+}
+
+function defaultExportRenderRoot(sourceFile) {
+  const component = sourceFile.statements.find(
+    (statement) =>
+      ts.isFunctionDeclaration(statement) &&
+      hasModifier(statement, ts.SyntaxKind.ExportKeyword) &&
+      hasModifier(statement, ts.SyntaxKind.DefaultKeyword),
+  );
+
+  if (!component?.body) {
+    return undefined;
+  }
+
+  const returnStatement = component.body.statements.find(ts.isReturnStatement);
+  return returnStatement?.expression
+    ? unwrapExpression(returnStatement.expression)
+    : undefined;
+}
+
+function hasPageHeroImport(sourceFile, pagePath) {
+  const expectedTarget = resolve(repositoryRoot, "app/components/PageHero");
+
+  return sourceFile.statements.some((statement) => {
+    if (
+      !ts.isImportDeclaration(statement) ||
+      !statement.importClause?.name ||
+      statement.importClause.name.text !== "PageHero" ||
+      !ts.isStringLiteral(statement.moduleSpecifier) ||
+      !statement.moduleSpecifier.text.startsWith(".")
+    ) {
+      return false;
+    }
+
+    const importedTarget = resolve(
+      repositoryRoot,
+      dirname(pagePath),
+      statement.moduleSpecifier.text,
+    ).replace(/\.(?:js|jsx|ts|tsx)$/u, "");
+
+    return importedTarget === expectedTarget;
+  });
 }
 
 function propertyNameText(name) {
@@ -111,14 +185,7 @@ function hasNonEmptyDescription(object) {
   });
 }
 
-function jsxAttributeValue(element, attributeName) {
-  const attribute = element.attributes.properties.find(
-    (property) =>
-      ts.isJsxAttribute(property) &&
-      ts.isIdentifier(property.name) &&
-      property.name.text === attributeName,
-  );
-
+function staticJsxAttributeValue(attribute) {
   if (!attribute?.initializer) {
     return undefined;
   }
@@ -137,17 +204,29 @@ function jsxAttributeValue(element, attributeName) {
   return undefined;
 }
 
-function hasJsxElement(sourceFile, tagName, attributes = {}) {
-  return Boolean(
-    findNode(sourceFile, (node) => {
-      if (
-        !ts.isJsxOpeningElement(node) &&
-        !ts.isJsxSelfClosingElement(node)
-      ) {
-        return false;
-      }
+function jsxAttributeValue(element, attributeName) {
+  const attribute = element.attributes.properties.find(
+    (property) =>
+      ts.isJsxAttribute(property) &&
+      ts.isIdentifier(property.name) &&
+      property.name.text === attributeName,
+  );
 
-      if (!ts.isIdentifier(node.tagName) || node.tagName.text !== tagName) {
+  return staticJsxAttributeValue(attribute);
+}
+
+function isJsxElementNamed(node, tagName) {
+  return (
+    (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) &&
+    ts.isIdentifier(node.tagName) &&
+    node.tagName.text === tagName
+  );
+}
+
+function hasJsxElement(root, tagName, attributes = {}) {
+  return Boolean(
+    findNode(root, (node) => {
+      if (!isJsxElementNamed(node, tagName)) {
         return false;
       }
 
@@ -158,20 +237,41 @@ function hasJsxElement(sourceFile, tagName, attributes = {}) {
   );
 }
 
-function listTsxFiles(directory = appRoot) {
+function listUiSourceFiles(directory = appRoot) {
   const files = [];
 
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     const absolutePath = join(directory, entry.name);
 
     if (entry.isDirectory()) {
-      files.push(...listTsxFiles(absolutePath));
-    } else if (entry.isFile() && entry.name.endsWith(".tsx")) {
+      files.push(...listUiSourceFiles(absolutePath));
+    } else if (
+      entry.isFile() &&
+      [".js", ".jsx", ".tsx"].includes(extname(entry.name).toLowerCase())
+    ) {
       files.push(relative(repositoryRoot, absolutePath).split(sep).join("/"));
     }
   }
 
   return files.sort();
+}
+
+function nodeLocation(path, sourceFile, node) {
+  const { line } = sourceFile.getLineAndCharacterOfPosition(
+    node.getStart(sourceFile),
+  );
+  return `${path}:${line + 1}`;
+}
+
+function sideStripeClasses(value) {
+  return value.split(/\s+/u).filter((className) => {
+    const utility = className
+      .split(":")
+      .at(-1)
+      ?.replace(/^!|!$/gu, "");
+
+    return /^border-l-[2-9]$/u.test(utility ?? "");
+  });
 }
 
 const routePages = [
@@ -190,7 +290,7 @@ test("every internal route owns descriptive metadata", () => {
   const violations = [];
 
   for (const path of routePages) {
-    const object = metadataObject(parseTsx(path));
+    const object = metadataObject(parseSource(path));
 
     if (!object) {
       violations.push(`${path}: missing export const metadata: Metadata object`);
@@ -203,22 +303,38 @@ test("every internal route owns descriptive metadata", () => {
 });
 
 test("internal routes use the shared PageHero", () => {
-  const violations = routePages.filter(
-    (path) => !hasJsxElement(parseTsx(path), "PageHero"),
-  );
+  const violations = [];
+
+  for (const path of routePages) {
+    const sourceFile = parseSource(path);
+    const renderRoot = defaultExportRenderRoot(sourceFile);
+
+    if (!hasPageHeroImport(sourceFile, path)) {
+      violations.push(`${path}: missing default PageHero import`);
+    }
+
+    if (!renderRoot || !hasJsxElement(renderRoot, "PageHero")) {
+      violations.push(`${path}: default render does not use PageHero`);
+    }
+  }
 
   assert.deepEqual(violations, []);
 });
 
 test("layout exposes a keyboard skip link and main target", () => {
-  const sourceFile = parseTsx("app/layout.tsx");
+  const sourceFile = parseSource("app/layout.tsx");
+  const renderRoot = defaultExportRenderRoot(sourceFile);
   const violations = [];
 
-  if (!hasJsxElement(sourceFile, "a", { href: "#main-content" })) {
+  if (!renderRoot) {
+    violations.push("missing default layout render");
+  } else if (!hasJsxElement(renderRoot, "a", { href: "#main-content" })) {
     violations.push('missing a[href="#main-content"]');
   }
 
-  if (!hasJsxElement(sourceFile, "main", { id: "main-content" })) {
+  if (!renderRoot) {
+    violations.push("missing default layout render for main target");
+  } else if (!hasJsxElement(renderRoot, "main", { id: "main-content" })) {
     violations.push('missing main[id="main-content"]');
   }
 
@@ -226,17 +342,56 @@ test("layout exposes a keyboard skip link and main target", () => {
 });
 
 test("source has no hand-authored SVG", () => {
-  const violations = listTsxFiles().filter((path) =>
-    hasJsxElement(parseTsx(path), "svg"),
-  );
+  const violations = [];
+
+  for (const path of listUiSourceFiles()) {
+    const sourceFile = parseSource(path);
+    const svgElements = findNodes(sourceFile, (node) =>
+      isJsxElementNamed(node, "svg"),
+    );
+
+    for (const element of svgElements) {
+      violations.push(
+        `${nodeLocation(path, sourceFile, element)}: hand-authored SVG`,
+      );
+    }
+  }
 
   assert.deepEqual(violations, []);
 });
 
-test("feature cards have no colored side stripe", () => {
-  const violations = /feature-card::before/u.test(read("app/globals.css"))
-    ? ["app/globals.css: contains feature-card::before"]
-    : [];
+test("source has no colored side stripe", () => {
+  const violations = [];
+
+  for (const path of listUiSourceFiles()) {
+    const sourceFile = parseSource(path);
+    const classNameAttributes = findNodes(
+      sourceFile,
+      (node) =>
+        ts.isJsxAttribute(node) &&
+        ts.isIdentifier(node.name) &&
+        node.name.text === "className",
+    );
+
+    for (const attribute of classNameAttributes) {
+      const value = staticJsxAttributeValue(attribute);
+      const stripeClasses = value ? sideStripeClasses(value) : [];
+
+      if (stripeClasses.length > 0) {
+        violations.push(
+          `${nodeLocation(path, sourceFile, attribute)}: ${stripeClasses.join(", ")}`,
+        );
+      }
+    }
+  }
+
+  const cssWithoutComments = read("app/globals.css").replace(
+    /\/\*[\s\S]*?\*\//gu,
+    "",
+  );
+  if (/\.feature-card::before\s*\{/u.test(cssWithoutComments)) {
+    violations.push("app/globals.css: contains .feature-card::before selector");
+  }
 
   assert.deepEqual(violations, []);
 });
