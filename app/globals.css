@@ -3,6 +3,21 @@
 :root {
   --background: #f1f4ee;
   --foreground: #14201a;
+  --color-eao-deep: #062e22;
+  --color-eao-forest: #0b3f2e;
+  --color-eao-leaf: #43874c;
+  --color-eao-spring: #8fbd58;
+  --color-eao-soft: #b7d889;
+  --color-canvas: #f4f7f1;
+  --color-surface: #ffffff;
+  --color-ink: #0f172a;
+  --color-muted-ink: #475569;
+  --color-border: #d6e0d8;
+  --radius-control: 8px;
+  --motion-quick: 120ms;
+  --motion-standard: 220ms;
+  --motion-slow: 420ms;
+  --ease-eao: cubic-bezier(0.2, 0, 0, 1);
 }
 
 @theme inline {
@@ -40,8 +55,26 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid #8fbd58;
+  outline: 3px solid var(--color-eao-spring);
   outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  transform: translateY(-160%);
+  border-radius: var(--radius-control);
+  background: var(--color-eao-deep);
+  color: white;
+  padding: 0.75rem 1rem;
+  font-weight: 800;
+  transition: transform var(--motion-standard) var(--ease-eao);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 h1,
@@ -266,19 +299,6 @@ p {
 
   .hero-kicker {
     letter-spacing: 0.08em;
-  }
-
-  .feature-card {
-    position: relative;
-  }
-
-  .feature-card::before {
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 4px;
-    content: "";
-    background: #43874c;
-    opacity: 0.82;
   }
 
   .inner-hero {
