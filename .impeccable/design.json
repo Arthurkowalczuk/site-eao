@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-21T15:45:00-03:00",
+  "title": "Design System: Escola Ernesto Alves",
+  "extensions": {
+    "colorMeta": {
+      "eao-deep": { "role": "primary", "displayName": "Verde Brasão Profundo", "canonical": "#062E22", "tonalRamp": ["#02110C", "#062E22", "#0B4937", "#17634B", "#3B8169", "#71A592", "#B5CFC5", "#EEF5F2"] },
+      "eao-forest": { "role": "primary", "displayName": "Verde Brasão", "canonical": "#0B3F2E", "tonalRamp": ["#041710", "#0B3F2E", "#145B43", "#26765A", "#4C9175", "#7DB09B", "#B6D2C6", "#EDF5F1"] },
+      "eao-leaf": { "role": "secondary", "displayName": "Verde Folha", "canonical": "#43874C", "tonalRamp": ["#102614", "#234B29", "#36713F", "#43874C", "#64A76D", "#91C398", "#C2DDC6", "#F0F7F1"] },
+      "eao-spring": { "role": "accent", "displayName": "Verde Primavera", "canonical": "#8FBD58", "tonalRamp": ["#263916", "#486B27", "#6C993E", "#8FBD58", "#A9CF7D", "#C3DEA4", "#DCECCB", "#F4F9EE"] },
+      "canvas": { "role": "neutral", "displayName": "Papel Claro", "canonical": "#F4F7F1", "tonalRamp": ["#182019", "#354036", "#59645A", "#818A82", "#ABB2AB", "#CDD2CC", "#E5E9E3", "#F4F7F1"] },
+      "ink": { "role": "neutral", "displayName": "Tinta Institucional", "canonical": "#0F172A", "tonalRamp": ["#080C16", "#0F172A", "#26334D", "#465370", "#6A7690", "#99A2B5", "#CED3DC", "#F4F5F7"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Títulos de herói e momentos institucionais." },
+      "headline": { "displayName": "Headline", "purpose": "Títulos de seção e mensagens de ação." },
+      "body": { "displayName": "Body", "purpose": "Informação escolar de leitura contínua." },
+      "label": { "displayName": "Label", "purpose": "Categorias curtas, filtros e datas." }
+    },
+    "shadows": [
+      { "name": "navigation", "value": "0 8px 20px rgba(6, 46, 34, 0.12)", "purpose": "Separar a navegação do conteúdo." },
+      { "name": "photo-overlay", "value": "0 12px 28px rgba(6, 46, 34, 0.18)", "purpose": "Apoiar placas informativas sobre fotografia." }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(0.2, 0, 0, 1)", "purpose": "Curva principal para feedback e transições." },
+      { "name": "quick", "value": "120ms", "purpose": "Pressão e microfeedback." },
+      { "name": "standard", "value": "220ms", "purpose": "Hover, seleção e menu." },
+      { "name": "slow", "value": "420ms", "purpose": "Entrada de herói e mudança de contexto." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação principal, direta e de alto contraste.",
+      "html": "<button class=\"ds-btn-primary\">ABRIR ROTINA</button>",
+      "css": ".ds-btn-primary{min-height:48px;padding:0 20px;border:0;border-radius:8px;background:#0B3F2E;color:#fff;font:800 14px/1 'Public Sans',sans-serif;transition:background 220ms cubic-bezier(.2,0,0,1),transform 120ms cubic-bezier(.2,0,0,1)}.ds-btn-primary:hover{background:#43874C}.ds-btn-primary:active{transform:scale(.98)}.ds-btn-primary:focus-visible{outline:3px solid #8FBD58;outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ação secundária em superfície clara.",
+      "html": "<button class=\"ds-btn-secondary\">FALAR COM A ESCOLA</button>",
+      "css": ".ds-btn-secondary{min-height:48px;padding:0 20px;border:1px solid #0B3F2E;border-radius:8px;background:#fff;color:#0B3F2E;font:800 14px/1 'Public Sans',sans-serif;transition:background 220ms cubic-bezier(.2,0,0,1),color 220ms cubic-bezier(.2,0,0,1)}.ds-btn-secondary:hover{background:#F4F7F1}.ds-btn-secondary:active{transform:scale(.98)}.ds-btn-secondary:focus-visible{outline:3px solid #8FBD58;outline-offset:3px}"
+    },
+    {
+      "name": "Information Row",
+      "kind": "custom",
+      "description": "Linha escaneável para documentos, horários e contatos.",
+      "html": "<a class=\"ds-info-row\" href=\"#\"><strong>Calendário escolar 2026</strong><span>Consultar arquivo</span></a>",
+      "css": ".ds-info-row{display:flex;min-height:72px;align-items:center;justify-content:space-between;gap:16px;padding:16px;border-bottom:1px solid #D6E0D8;background:#fff;color:#0F172A;text-decoration:none;font:700 15px/1.4 'Public Sans',sans-serif}.ds-info-row span{color:#475569;font-size:14px;font-weight:500}.ds-info-row:hover{background:#F4F7F1}.ds-info-row:focus-visible{outline:3px solid #8FBD58;outline-offset:-3px}"
+    },
+    {
+      "name": "School Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Container reservado para conteúdo que realmente precisa de agrupamento.",
+      "html": "<article class=\"ds-card\"><h3>Ensino Médio</h3><p>23 turmas nos três turnos.</p></article>",
+      "css": ".ds-card{padding:24px;border:1px solid #D6E0D8;border-radius:8px;background:#fff;color:#0F172A;font-family:'Public Sans',sans-serif}.ds-card h3{margin:0;font-size:22px;line-height:1.2}.ds-card p{margin:10px 0 0;color:#475569;font-size:16px;line-height:1.6}"
+    },
+    {
+      "name": "Primary Navigation",
+      "kind": "nav",
+      "description": "Navegação compacta, estável e orientada por estado.",
+      "html": "<nav class=\"ds-nav\"><a class=\"is-active\" href=\"#\">A Escola</a><a href=\"#\">Ensino</a><a href=\"#\">Estudantes</a></nav>",
+      "css": ".ds-nav{display:flex;min-height:72px;align-items:center;gap:4px;padding:8px;background:#062E22;font-family:'Public Sans',sans-serif}.ds-nav a{display:flex;min-height:44px;align-items:center;padding:0 14px;border-radius:8px;color:#DCE9E3;text-decoration:none;font-size:13px;font-weight:800}.ds-nav a:hover{background:rgba(255,255,255,.08);color:#fff}.ds-nav .is-active{background:#43874C;color:#fff}.ds-nav a:focus-visible{outline:3px solid #8FBD58;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Pátio Vivo",
+    "overview": "O sistema visual deve lembrar a experiência de chegar a uma escola pública bem cuidada: sinalização clara, materiais honestos, áreas verdes, movimento humano e informações que orientam sem intimidar.",
+    "keyCharacteristics": ["Institucional sem ser frio", "Fotográfico e ligado ao campus real", "Alto contraste e leitura rápida", "Mobile completo", "Movimento curto e funcional"],
+    "rules": [
+      { "name": "The Green Weight Rule", "body": "Verde escuro estrutura a página, mas nunca domina todas as seções consecutivas.", "section": "colors" },
+      { "name": "The One Accent Rule", "body": "Verde Folha é o único acento de ação.", "section": "colors" },
+      { "name": "The Plain Language Rule", "body": "Títulos dizem diretamente o que o usuário encontra.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Borda larga somada a sombra difusa no mesmo elemento é proibida.", "section": "elevation" }
+    ],
+    "dos": ["Do preservar o brasão e fotografias reais", "Do oferecer o mesmo conteúdo no mobile", "Do manter foco visível e áreas de toque de 44px"],
+    "donts": ["Don't usar cards repetidos e páginas indistinguíveis", "Don't usar aparência de landing page de SaaS", "Don't repetir microtítulos em caixa alta", "Don't desenhar ícones manualmente"]
+  }
+}
