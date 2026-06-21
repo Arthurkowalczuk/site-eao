@@ -24,6 +24,7 @@
 .DS_Store
 *.pem
 /.codex-temp/
+/.worktrees/
 
 # debug
 npm-debug.log*
