@@ -6,7 +6,9 @@ const links = [
   { label: "A Escola", href: "/sobre" },
   { label: "Ensino", href: "/ensino" },
   { label: "Estudantes", href: "/estudantes" },
+  { label: "Rotina escolar", href: "/rotina" },
   { label: "Cardápio escolar", href: "/cardapio" },
+  { label: "Documentos", href: "/documentos" },
   { label: "Comunidade", href: "/comunidade" },
   { label: "Contato", href: "/contato" },
 ];
@@ -39,7 +41,7 @@ export default function Footer() {
           </div>
           <Link
             href="/contato"
-            className="inline-flex items-center justify-center rounded-md bg-[#43874c] px-5 py-3 text-sm font-black uppercase text-white transition hover:bg-white hover:text-[#062e22]"
+            className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#43874c] px-5 text-sm font-black uppercase text-white transition hover:bg-white hover:text-[#062e22]"
           >
             Fale com a escola
           </Link>
@@ -83,9 +85,9 @@ export default function Footer() {
 
         <div>
           <h2 className="text-sm font-black uppercase">Links rápidos</h2>
-          <nav className="mt-4 grid gap-2 text-sm text-white/70">
+          <nav className="mt-4 grid grid-cols-2 gap-x-5 text-sm text-white/70 sm:grid-cols-3 lg:grid-cols-1">
             {links.map((link) => (
-              <Link key={link.href} className="hover:text-white" href={link.href}>
+              <Link key={link.href} className="flex min-h-11 items-center hover:text-white" href={link.href}>
                 {link.label}
               </Link>
             ))}
@@ -97,10 +99,10 @@ export default function Footer() {
           <div className="mt-4 grid gap-2 text-sm text-white/70">
             <p>Travessa Sergipe, 145</p>
             <p>Santa Cruz do Sul - RS</p>
-            <a className="hover:text-white" href="tel:+555137113845">
+            <a className="inline-flex min-h-11 items-center hover:text-white" href="tel:+555137113845">
               51 3711-3845
             </a>
-            <a className="hover:text-white" href="https://wa.me/5551999773747">
+            <a className="inline-flex min-h-11 items-center hover:text-white" href="https://wa.me/5551999773747">
               51 99977-3747
             </a>
             <p>Segunda a sexta, em horário escolar</p>
@@ -121,10 +123,10 @@ export default function Footer() {
               <ArrowIcon />
             </Link>
             <Link
-              href="/estudantes"
+              href="/rotina"
               className="inline-flex min-h-11 items-center justify-between rounded-md border border-white/15 px-4 text-sm font-black text-white/80 transition hover:bg-white/10 hover:text-white"
             >
-              Área dos estudantes
+              Rotina escolar
               <ArrowIcon />
             </Link>
           </div>

@@ -1,66 +1,81 @@
+import Image from "next/image";
 import Link from "next/link";
-
-const posts = [
-  {
-    category: "Calendário",
-    title: "Calendário escolar",
-    text: "Acompanhe períodos letivos, recessos, eventos pedagógicos e datas importantes divulgadas pela escola.",
-    href: "/estudantes",
-  },
-  {
-    category: "Rotina",
-    title: "Horários de entrada e saída",
-    text: "Confira a organização dos turnos e mantenha a rotina de chegada e saída alinhada com a escola.",
-    href: "/estudantes",
-  },
-  {
-    category: "Projetos",
-    title: "Eventos sociais, esportivos e culturais",
-    text: "Atividades que integram aprendizagem, convivência, protagonismo estudantil e comunidade.",
-    href: "/comunidade",
-  },
-  {
-    category: "Atendimento",
-    title: "Secretaria escolar",
-    text: "Canal para documentação, vida escolar, matrículas, transferências e orientações de atendimento.",
-    href: "/contato",
-  },
-];
+import { calendarEvents } from "../data/school";
 
 export default function Noticias() {
   return (
-    <div className="bg-[#f7faf7]">
+    <div className="bg-[#f4f7f1]">
       <section className="inner-hero">
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-          <p className="text-sm font-black uppercase text-[#8fbd58]">Notícias e comunicados</p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-black leading-tight">
-            O que a comunidade escolar precisa acompanhar.
+          <p className="text-sm font-black uppercase text-[#8fbd58]">Agenda e comunicados</p>
+          <h1 className="mt-3 max-w-4xl text-4xl font-black leading-tight sm:text-5xl">
+            Datas que movimentam a comunidade escolar em 2026.
           </h1>
           <p className="mt-5 max-w-3xl text-base leading-8 text-white/78">
-            Esta área reúne chamadas para comunicados oficiais, projetos e
-            informações de rotina.
+            Eventos, reuniões, atividades e marcos do calendário oficial da escola.
           </p>
         </div>
       </section>
 
+      <section className="border-b border-[#0b3f2e]/10 bg-white py-12">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+          <div className="relative min-h-[330px] overflow-hidden rounded-lg sm:min-h-[430px]">
+            <Image
+              src="/images/escola/campus-frente-02.jpg"
+              alt="Fachada da Escola Ernesto Alves de Oliveira"
+              fill
+              sizes="(max-width: 1024px) 100vw, 45vw"
+              className="object-cover"
+            />
+          </div>
+          <div>
+            <p className="text-sm font-black uppercase tracking-[0.12em] text-[#43874c]">27 de junho</p>
+            <h2 className="mt-3 text-4xl font-black leading-tight text-slate-950">Festa Junina da escola</h2>
+            <p className="mt-5 max-w-xl text-base leading-8 text-slate-600">
+              Um encontro da comunidade escolar previsto no calendário de 2026, reunindo estudantes, famílias e equipe.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/contato" className="inline-flex min-h-12 items-center rounded-md bg-[#062e22] px-5 text-sm font-black text-white transition hover:bg-[#43874c]">
+                Falar com a escola
+              </Link>
+              <a href="/documentos/calendario-escolar-2026.pdf" target="_blank" className="inline-flex min-h-12 items-center rounded-md border border-[#0b3f2e]/20 px-5 text-sm font-black text-[#0b3f2e] transition hover:bg-[#eef6e9]">
+                Calendário completo
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="py-16">
-        <div className="mx-auto grid max-w-7xl gap-5 px-4 sm:px-6 lg:grid-cols-2">
-          {posts.map((post) => (
-            <Link
-              key={post.title}
-              href={post.href}
-              className="rounded-lg border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-700 hover:shadow-md"
-            >
-              <p className="text-sm font-black text-emerald-800">{post.category}</p>
-              <h2 className="mt-3 text-2xl font-black leading-tight text-slate-950">
-                {post.title}
-              </h2>
-              <p className="mt-4 text-sm leading-7 text-slate-700">{post.text}</p>
-              <span className="mt-6 inline-block text-sm font-black text-emerald-800">
-                Abrir
-              </span>
-            </Link>
-          ))}
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.32fr_0.68fr]">
+          <div>
+            <p className="text-sm font-black uppercase tracking-[0.12em] text-[#43874c]">Agenda anual</p>
+            <h2 className="mt-3 text-3xl font-black leading-tight text-slate-950">Principais datas de 2026</h2>
+            <p className="mt-4 text-base leading-8 text-slate-600">
+              A programação pode receber ajustes. Comunicados específicos da escola prevalecem sobre este resumo.
+            </p>
+          </div>
+          <div className="divide-y divide-[#0b3f2e]/10 border-y border-[#0b3f2e]/10 bg-white">
+            {calendarEvents.map((event) => (
+              <article key={`${event.date}-${event.title}`} className="grid grid-cols-[5.5rem_1fr] gap-5 p-5 sm:grid-cols-[7rem_1fr_auto] sm:items-center sm:px-7">
+                <p className="text-sm font-black text-[#43874c]">{event.date}</p>
+                <h3 className="text-base font-black text-slate-950">{event.title}</h3>
+                <p className="col-start-2 mt-1 text-xs font-bold uppercase tracking-[0.08em] text-slate-400 sm:col-start-auto sm:mt-0">{event.category}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#062e22] py-12 text-white">
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-5 px-4 sm:px-6 md:flex-row md:items-center">
+          <div>
+            <p className="text-sm font-black text-[#8fbd58]">Acompanhe a rotina escolar</p>
+            <h2 className="mt-2 text-2xl font-black">Horários, trimestres e documentos em um só lugar.</h2>
+          </div>
+          <Link href="/rotina" className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#8fbd58] px-6 text-sm font-black text-[#062e22] transition hover:bg-white">
+            Abrir rotina escolar
+          </Link>
         </div>
       </section>
     </div>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { managementTeam } from "../data/school";
 
 const timeline = [
   {
@@ -63,29 +64,6 @@ const patronFacts = [
   },
 ];
 
-const team = [
-  {
-    name: "Janaína Andréa Halmenschlager Venzon",
-    role: "Diretora",
-    text: "Na escola desde 1998, atuou como professora, supervisora e vice-diretora.",
-  },
-  {
-    name: "Fernanda Paz Goldschmidt",
-    role: "Vice-diretora da manhã",
-    text: "Atendimento e acompanhamento do turno da manhã.",
-  },
-  {
-    name: "Marlei Eliane Tuchtenhagen",
-    role: "Vice-diretora da tarde",
-    text: "Atendimento e acompanhamento do turno da tarde.",
-  },
-  {
-    name: "Luciano Becker Pedroso",
-    role: "Vice-diretor da noite",
-    text: "Atendimento e acompanhamento do turno da noite.",
-  },
-];
-
 export default function Sobre() {
   return (
     <div className="bg-[#f7faf7]">
@@ -106,7 +84,7 @@ export default function Sobre() {
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
           <div className="relative min-h-[390px] overflow-hidden rounded-lg sm:min-h-[500px]">
             <Image
-              src="/escola.jpeg"
+              src="/images/escola/campus-frente-01.jpg"
               alt="Fachada e pátio da Escola Estadual Ernesto Alves de Oliveira"
               fill
               sizes="(max-width: 1024px) 100vw, 46vw"
@@ -172,7 +150,7 @@ export default function Sobre() {
             {timeline.map((item) => (
               <article
                 key={item.year}
-                className="relative border-l-4 border-[#43874c] bg-[#f4f7f1] p-6"
+                className="relative border border-[#0b3f2e]/10 bg-[#f4f7f1] p-6"
               >
                 <p className="text-3xl font-black text-[#0b3f2e]">{item.year}</p>
                 <h3 className="mt-4 text-lg font-black text-slate-950">{item.title}</h3>
@@ -235,7 +213,7 @@ export default function Sobre() {
             {values.map((value) => (
               <div
                 key={value}
-                className="flex min-h-16 items-center border-l-4 border-[#43874c] bg-white px-4 text-sm font-black text-slate-800 shadow-sm"
+                className="flex min-h-16 items-center border border-[#0b3f2e]/10 bg-white px-4 text-sm font-black text-slate-800 shadow-sm"
               >
                 {value}
               </div>
@@ -305,7 +283,7 @@ export default function Sobre() {
               Modalidades
             </p>
             <h2 className="mt-3 text-2xl font-black">Ensino Fundamental</h2>
-            <p className="mt-3 text-sm leading-7 text-[#0b3f2e]/70">Turnos da manhã e tarde.</p>
+            <p className="mt-3 text-sm leading-7 text-[#0b3f2e]/70">18 turmas nos turnos da manhã e tarde.</p>
           </div>
           <div className="rounded-lg bg-[#eef6e9] p-6 text-[#0b3f2e] lg:col-span-1">
             <p className="text-xs font-black uppercase tracking-[0.12em] text-[#43874c]">
@@ -313,17 +291,17 @@ export default function Sobre() {
             </p>
             <h2 className="mt-3 text-2xl font-black">Ensino Médio</h2>
             <p className="mt-3 text-sm leading-7 text-[#0b3f2e]/70">
-              Turnos da manhã, tarde e noite.
+              23 turmas nos turnos da manhã, tarde e noite.
             </p>
           </div>
           <div className="rounded-lg border border-[#0b3f2e]/10 p-6">
             <p className="text-xs font-black uppercase tracking-[0.12em] text-[#43874c]">
               Organização
             </p>
-            <h2 className="mt-3 text-2xl font-black text-slate-950">Uma rede de apoio</h2>
+            <h2 className="mt-3 text-2xl font-black text-slate-950">1.226 estudantes</h2>
             <p className="mt-3 text-sm leading-7 text-slate-600">
-              Direção, secretaria, conselho escolar, orientação, supervisão,
-              biblioteca, alimentação, conservação e CPM.
+              Uma comunidade atendida por direção, secretaria, conselho escolar,
+              orientação, supervisão e setores de apoio.
             </p>
           </div>
         </div>
@@ -337,14 +315,27 @@ export default function Sobre() {
           <h2 className="mt-3 text-3xl font-black leading-tight text-slate-950">
             Liderança próxima da rotina escolar.
           </h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {team.map((person) => (
-              <article key={person.name} className="rounded-lg border border-slate-200 bg-white p-5">
-                <h3 className="text-lg font-black text-slate-950">{person.name}</h3>
-                <p className="mt-2 text-sm font-bold text-[#43874c]">{person.role}</p>
-                <p className="mt-3 text-sm leading-6 text-slate-600">{person.text}</p>
-              </article>
-            ))}
+          <div className="mt-8 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+            <div className="relative min-h-[340px] overflow-hidden rounded-lg bg-[#062e22] sm:min-h-[430px]">
+              <Image
+                src="/images/escola/equipe-diretiva-2026.jpg"
+                alt="Equipe diretiva da Escola Ernesto Alves de Oliveira em 2026"
+                fill
+                sizes="(max-width: 1024px) 100vw, 52vw"
+                className="object-contain"
+              />
+            </div>
+            <div className="divide-y divide-[#0b3f2e]/10 border-y border-[#0b3f2e]/10 bg-white">
+              {managementTeam.map((person, index) => (
+                <article key={person.name} className="grid grid-cols-[2rem_1fr] gap-4 p-4 sm:p-5">
+                  <span className="text-xs font-black text-[#43874c]">{String(index + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3 className="text-base font-black text-slate-950">{person.name}</h3>
+                    <p className="mt-1 text-sm font-bold text-[#43874c]">{person.role}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>

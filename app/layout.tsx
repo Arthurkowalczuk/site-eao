@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/public-sans/wght.css";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";

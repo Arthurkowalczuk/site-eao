@@ -64,10 +64,10 @@ const features = [
 ];
 
 const heroStats = [
-  { icon: "star" as const, value: "1954", title: "Criação oficial", text: "Decreto Estadual nº 5.091" },
-  { icon: "people" as const, value: "104", title: "Primeiros estudantes", text: "Atividades iniciadas em 1956" },
-  { icon: "book" as const, value: "2", title: "Etapas de ensino", text: "Fundamental e Ensino Médio" },
+  { icon: "people" as const, value: "1.226", title: "Estudantes", text: "Nos três turnos em 2026" },
+  { icon: "book" as const, value: "41", title: "Turmas", text: "Do Fundamental ao Ensino Médio" },
   { icon: "clock" as const, value: "3", title: "Turnos", text: "Manhã, tarde e noite" },
+  { icon: "calendar" as const, value: "202", title: "Dias letivos", text: "Calendário escolar de 2026" },
 ];
 
 const contacts = [
@@ -85,18 +85,26 @@ const aboutPoints = [
 
 const impactStats = [
   { icon: "calendar" as const, value: "70", label: "Anos de história" },
-  { icon: "people" as const, value: "104", label: "Estudantes em 1956" },
-  { icon: "book" as const, value: "2", label: "Etapas de ensino" },
+  { icon: "people" as const, value: "1.226", label: "Estudantes em 2026" },
+  { icon: "book" as const, value: "41", label: "Turmas em atividade" },
   { icon: "clock" as const, value: "3", label: "Turnos de atendimento" },
 ];
 
 const highlights = [
   {
+    tag: "Calendário",
+    title: "Ano letivo 2026",
+    meta: "202 dias de aula",
+    text: "Consulte trimestres, recessos, eventos e datas importantes da comunidade escolar.",
+    image: "/images/escola/campus-jardim.jpg",
+    href: "/rotina",
+  },
+  {
     tag: "Alimentação",
     title: "Cardápio escolar 2026",
     meta: "Consulta para estudantes",
     text: "Veja as refeições previstas para cada dia do ciclo de cinco semanas.",
-    image: "/escola.jpeg",
+    image: "/images/escola/campus-frente-01.jpg",
     href: "/cardapio",
   },
   {
@@ -104,23 +112,15 @@ const highlights = [
     title: "70 anos de história",
     meta: "Desde 26 de março de 1956",
     text: "Conheça os marcos, a missão e os valores que formam a identidade da escola.",
-    image: "/escola.png",
+    image: "/images/escola/campus-caminho.jpg",
     href: "/sobre",
-  },
-  {
-    tag: "Ensino",
-    title: "Fundamental e Ensino Médio",
-    meta: "Manhã, tarde e noite",
-    text: "Confira as modalidades e os setores que apoiam a rotina de aprendizagem.",
-    image: "/escola.jpeg",
-    href: "/ensino",
   },
 ];
 
 const quickLinks = [
-  { marker: "2026", title: "Cardápio escolar", href: "/cardapio" },
-  { marker: "70 anos", title: "História da escola", href: "/sobre" },
-  { marker: "Contato", title: "Secretaria escolar", href: "/contato" },
+  { marker: "27 JUN", title: "Festa Junina", href: "/noticias" },
+  { marker: "Horários", title: "Rotina escolar", href: "/rotina" },
+  { marker: "Arquivos", title: "Documentos e formulários", href: "/documentos" },
 ];
 
 function Icon({ name, className = "h-8 w-8" }: { name: IconName; className?: string }) {
@@ -400,7 +400,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
           <div className="grid gap-4 sm:grid-cols-[1.05fr_0.55fr]">
             <div className="relative min-h-[430px] overflow-hidden rounded-lg">
-              <Image src="/escola.jpeg" alt="Estudantes no pátio da escola" fill sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" />
+              <Image src="/images/escola/campus-frente-02.jpg" alt="Fachada e jardim da Escola Ernesto Alves de Oliveira" fill sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" />
               <div className="absolute bottom-6 left-6 w-52 rounded-lg bg-[#0b3f2e] p-6 text-white shadow-xl">
                 <Icon name="torch" className="h-8 w-8 text-[#8fbd58]" />
                 <p className="mt-4 text-xs font-black uppercase text-white/70">Desde</p>
@@ -410,7 +410,7 @@ export default function Home() {
             </div>
             <div className="grid gap-4">
               <div className="relative min-h-[205px] overflow-hidden rounded-lg">
-                <Image src="/escola.png" alt="Ambiente escolar da Escola Ernesto Alves" fill sizes="220px" className="object-cover" />
+                <Image src="/images/escola/campus-vertical-01.jpg" alt="Caminho interno e área verde da escola" fill sizes="220px" className="object-cover" />
               </div>
               <div className="relative min-h-[205px] overflow-hidden rounded-lg bg-[#eef6e9] p-6">
                 <Icon name="book" className="h-10 w-10 text-[#43874c]" />
@@ -471,7 +471,7 @@ export default function Home() {
               <h2 className="text-3xl font-black uppercase text-slate-950">Destaques da escola</h2>
               <div className="mt-3 h-1 w-20 rounded-full bg-[#43874c]" />
             </div>
-            <Link href="/noticias" className="inline-flex items-center gap-3 text-sm font-black uppercase text-[#0b3f2e]">
+            <Link href="/noticias" className="inline-flex min-h-11 items-center gap-3 text-sm font-black uppercase text-[#0b3f2e]">
               Ver informações úteis <ArrowIcon />
             </Link>
           </div>
@@ -490,7 +490,7 @@ export default function Home() {
                     <p className="text-[11px] font-black uppercase text-slate-500">{item.meta}</p>
                     <h3 className="mt-2 text-xl font-black text-slate-950">{item.title}</h3>
                     <p className="mt-3 text-sm leading-6 text-slate-600">{item.text}</p>
-                    <Link href={item.href} className="mt-5 inline-flex items-center gap-2 text-sm font-black text-[#0b3f2e]">
+                    <Link href={item.href} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-black text-[#0b3f2e]">
                       Acessar <ArrowIcon />
                     </Link>
                   </div>
@@ -510,7 +510,7 @@ export default function Home() {
                     <Link
                       key={item.title}
                       href={item.href}
-                      className="flex items-center justify-between gap-3 border-b border-white/15 pb-3 text-sm last:border-b-0 last:pb-0"
+                      className="flex min-h-11 items-center justify-between gap-3 border-b border-white/15 py-2 text-sm last:border-b-0"
                     >
                       <span className="font-black text-[#b7d889]">{item.marker}</span>
                       <span className="text-right text-white/75">{item.title}</span>
@@ -523,13 +523,13 @@ export default function Home() {
               </div>
 
               <div className="relative overflow-hidden rounded-lg bg-[#0b3f2e] p-5 text-white shadow-sm">
-                <Image src="/escola.jpeg" alt="" fill sizes="280px" className="object-cover opacity-25" />
+                <Image src="/images/escola/campus-caminho.jpg" alt="" fill sizes="280px" className="object-cover opacity-25" />
                 <div className="relative">
                   <h3 className="font-black uppercase">Cardápio escolar</h3>
                   <p className="mt-2 text-sm leading-6 text-white/75">
                     Consulte pelo celular o que será servido em cada dia.
                   </p>
-                  <Link href="/cardapio" className="mt-5 inline-flex items-center gap-2 rounded-md border border-white/25 px-4 py-2 text-xs font-black uppercase">
+                  <Link href="/cardapio" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-md border border-white/25 px-4 text-xs font-black uppercase">
                     Ver cardápio <ArrowIcon />
                   </Link>
                 </div>
