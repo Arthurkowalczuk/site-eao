@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import SchoolIcon from "./SchoolIcon";
 
 const links = [
   { label: "Início", href: "/" },
@@ -12,14 +13,6 @@ const links = [
   { label: "Comunidade", href: "/comunidade" },
   { label: "Contato", href: "/contato" },
 ];
-
-function ArrowIcon() {
-  return (
-    <svg aria-hidden="true" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-    </svg>
-  );
-}
 
 export default function Footer() {
   return (
@@ -34,7 +27,7 @@ export default function Footer() {
       <div className="relative mx-auto max-w-7xl px-5 pt-12 sm:px-8">
         <div className="grid gap-4 rounded-lg border border-white/10 bg-white/[0.04] p-5 md:grid-cols-[1fr_auto] md:items-center md:p-7">
           <div>
-            <p className="text-sm font-black uppercase tracking-[0.12em] text-[#8fbd58]">EAO • Santa Cruz do Sul/RS</p>
+            <p className="text-sm font-black text-[#b7d889]">EAO em Santa Cruz do Sul/RS</p>
             <h2 className="mt-2 max-w-2xl text-2xl font-black leading-tight">
               Informação clara para estudantes, famílias e equipe escolar.
             </h2>
@@ -61,11 +54,11 @@ export default function Footer() {
               />
             </span>
             <div>
-              <p className="text-xs font-black uppercase text-white/65">Escola Estadual de Ensino Médio</p>
-              <p className="max-w-64 text-2xl font-black uppercase leading-tight">
+              <p className="text-xs font-black text-white/65">Escola Estadual de Ensino Médio</p>
+              <p className="max-w-64 text-2xl font-black leading-tight">
                 Ernesto Alves de Oliveira
               </p>
-              <p className="mt-2 inline-flex rounded-full border border-white/15 px-3 py-1 text-[10px] font-black uppercase tracking-[0.12em] text-[#8fbd58]">
+              <p className="mt-2 inline-flex rounded-full border border-white/15 px-3 py-1 text-xs font-black text-[#b7d889]">
                 Desde 1956
               </p>
             </div>
@@ -84,7 +77,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h2 className="text-sm font-black uppercase">Links rápidos</h2>
+          <h2 className="text-sm font-black">Links rápidos</h2>
           <nav className="mt-4 grid grid-cols-2 gap-x-5 text-sm text-white/70 sm:grid-cols-3 lg:grid-cols-1">
             {links.map((link) => (
               <Link key={link.href} className="flex min-h-11 items-center hover:text-white" href={link.href}>
@@ -95,14 +88,14 @@ export default function Footer() {
         </div>
 
         <div>
-          <h2 className="text-sm font-black uppercase">Informações</h2>
+          <h2 className="text-sm font-black">Informações</h2>
           <div className="mt-4 grid gap-2 text-sm text-white/70">
             <p>Travessa Sergipe, 145</p>
             <p>Santa Cruz do Sul - RS</p>
             <a className="inline-flex min-h-11 items-center hover:text-white" href="tel:+555137113845">
               51 3711-3845
             </a>
-            <a className="inline-flex min-h-11 items-center hover:text-white" href="https://wa.me/5551999773747">
+            <a className="inline-flex min-h-11 items-center hover:text-white" href="https://wa.me/5551999773747" target="_blank" rel="noreferrer">
               51 99977-3747
             </a>
             <p>Segunda a sexta, em horário escolar</p>
@@ -110,7 +103,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h2 className="text-sm font-black uppercase">Para estudantes</h2>
+          <h2 className="text-sm font-black">Para estudantes</h2>
           <p className="mt-4 text-sm leading-6 text-white/70">
             Consulte rapidamente a rotina e a alimentação escolar.
           </p>
@@ -120,14 +113,14 @@ export default function Footer() {
               className="inline-flex min-h-11 items-center justify-between rounded-md bg-[#43874c] px-4 text-sm font-black text-white transition hover:bg-white hover:text-[#062e22]"
             >
               Ver cardápio
-              <ArrowIcon />
+              <SchoolIcon name="arrow" className="h-4 w-4" />
             </Link>
             <Link
               href="/rotina"
               className="inline-flex min-h-11 items-center justify-between rounded-md border border-white/15 px-4 text-sm font-black text-white/80 transition hover:bg-white/10 hover:text-white"
             >
               Rotina escolar
-              <ArrowIcon />
+              <SchoolIcon name="arrow" className="h-4 w-4" />
             </Link>
           </div>
         </div>

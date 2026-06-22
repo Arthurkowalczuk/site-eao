@@ -108,10 +108,6 @@ p {
   animation: eao-rise 760ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-.hero-kicker {
-  animation: eao-rise 760ms 120ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
 .hero-word {
   width: fit-content;
   background-image: linear-gradient(180deg, transparent 62%, rgba(143, 189, 88, 0.24) 0);
@@ -125,13 +121,8 @@ p {
   animation: eao-photo 1100ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-.school-crest-mark,
 .footer-crest {
   animation: eao-crest 1200ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-.campus-seal {
-  animation: eao-rise 780ms 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .mobile-hero-panel {
@@ -154,7 +145,6 @@ p {
     linear-gradient(0deg, rgba(255, 255, 255, 0.1), transparent 45%);
 }
 
-.identity-chip,
 .feature-card,
 .btn-lift {
   transition:
@@ -165,15 +155,9 @@ p {
     color 180ms ease;
 }
 
-.identity-chip:hover,
 .feature-card:hover,
 .btn-lift:hover {
   transform: translateY(-3px);
-}
-
-.identity-chip:hover {
-  border-color: rgba(67, 135, 76, 0.32);
-  box-shadow: 0 14px 30px rgba(6, 46, 34, 0.12);
 }
 
 .feature-card {
@@ -181,15 +165,15 @@ p {
 }
 
 .feature-card:nth-child(2) {
-  animation-delay: 80ms;
+  animation-delay: 50ms;
 }
 
 .feature-card:nth-child(3) {
-  animation-delay: 160ms;
+  animation-delay: 100ms;
 }
 
 .feature-card:nth-child(4) {
-  animation-delay: 240ms;
+  animation-delay: 150ms;
 }
 
 .hero-photo::after {
@@ -295,10 +279,6 @@ p {
     background-image:
       radial-gradient(circle at 100% 8%, rgba(143, 189, 88, 0.18) 0 20%, transparent 38%),
       linear-gradient(rgba(11, 63, 46, 0.025) 1px, transparent 1px);
-  }
-
-  .hero-kicker {
-    letter-spacing: 0.08em;
   }
 
   .inner-hero {

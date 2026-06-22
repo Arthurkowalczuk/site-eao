@@ -1,62 +1,29 @@
 import Image from "next/image";
 import Link from "next/link";
-
-type IconName =
-  | "hat"
-  | "people"
-  | "torch"
-  | "book"
-  | "star"
-  | "badge"
-  | "infinity"
-  | "pin"
-  | "phone"
-  | "mail"
-  | "calendar"
-  | "teacher"
-  | "check"
-  | "user"
-  | "clock";
-
-const iconPaths: Record<IconName, string> = {
-  hat: "M12 4 3 8.5 12 13l9-4.5L12 4Zm-5 7v4.2c0 1.8 2.2 3.3 5 3.3s5-1.5 5-3.3V11",
-  people: "M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm8-1a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM3 20a5 5 0 0 1 10 0m1-1.5a4 4 0 0 1 7 1.5",
-  torch: "M12 3c2.3 2 4 4.1 4 6.5A4 4 0 0 1 8 9.5C8 7.1 9.7 5 12 3Zm0 9v9m-4 0h8",
-  book: "M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22V5.5Zm0 0A3.5 3.5 0 0 0 7.5 9H20",
-  star: "m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z",
-  badge: "M9 12.5 11 14l4-5m5 3a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-5.2 7.3L16 22l1-4.2M9.2 19.8 8 22l-1-4.2",
-  infinity: "M7.5 15.5c-2 0-3.5-1.5-3.5-3.5S5.5 8.5 7.5 8.5c3.7 0 5.3 7 9 7 2 0 3.5-1.5 3.5-3.5s-1.5-3.5-3.5-3.5c-3.7 0-5.3 7-9 7Z",
-  pin: "M12 22s7-5.1 7-12A7 7 0 1 0 5 10c0 6.9 7 12 7 12Zm0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z",
-  phone: "M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6.4 6.4l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z",
-  mail: "M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm18 2-10 6L2 7",
-  calendar: "M8 2v4m8-4v4M3 10h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z",
-  teacher: "M12 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0M19 5h2m-2 4h2",
-  check: "m5 12 4 4L19 6",
-  user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9a7 7 0 0 1 14 0",
-  clock: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm0-16v6l4 2",
-};
+import ActionLink from "./components/ActionLink";
+import SchoolIcon, { type SchoolIconName } from "./components/SchoolIcon";
 
 const features = [
   {
-    icon: "hat" as const,
+    icon: "graduation" as SchoolIconName,
     title: "Ensino de qualidade",
     text: "Metodologias para mentes curiosas, críticas e preparadas.",
     href: "/ensino",
   },
   {
-    icon: "people" as const,
+    icon: "users" as SchoolIconName,
     title: "Ambiente acolhedor",
     text: "Espaços seguros para aprender, crescer e pertencer.",
     href: "/estudantes",
   },
   {
-    icon: "torch" as const,
+    icon: "school" as SchoolIconName,
     title: "Tradição e excelência",
     text: "Décadas de história dedicadas à educação pública.",
     href: "/sobre",
   },
   {
-    icon: "book" as const,
+    icon: "book" as SchoolIconName,
     title: "Comunidade ativa",
     text: "Famílias e escola unidas por um mesmo propósito.",
     href: "/comunidade",
@@ -64,16 +31,16 @@ const features = [
 ];
 
 const heroStats = [
-  { icon: "people" as const, value: "1.226", title: "Estudantes", text: "Nos três turnos em 2026" },
-  { icon: "book" as const, value: "41", title: "Turmas", text: "Do Fundamental ao Ensino Médio" },
-  { icon: "clock" as const, value: "3", title: "Turnos", text: "Manhã, tarde e noite" },
-  { icon: "calendar" as const, value: "202", title: "Dias letivos", text: "Calendário escolar de 2026" },
+  { icon: "users" as SchoolIconName, value: "1.226", title: "Estudantes", text: "Nos três turnos em 2026" },
+  { icon: "book" as SchoolIconName, value: "41", title: "Turmas", text: "Do Fundamental ao Ensino Médio" },
+  { icon: "clock" as SchoolIconName, value: "3", title: "Turnos", text: "Manhã, tarde e noite" },
+  { icon: "calendar" as SchoolIconName, value: "202", title: "Dias letivos", text: "Calendário escolar de 2026" },
 ];
 
 const contacts = [
-  { icon: "pin" as const, title: "Travessa Sergipe, 145", text: "Santa Cruz do Sul / RS" },
-  { icon: "phone" as const, title: "51 3711-3845", text: "51 99977-3747" },
-  { icon: "mail" as const, title: "Secretaria escolar", text: "Atendimento à comunidade" },
+  { icon: "pin" as SchoolIconName, title: "Travessa Sergipe, 145", text: "Santa Cruz do Sul / RS" },
+  { icon: "phone" as SchoolIconName, title: "51 3711-3845", text: "51 99977-3747" },
+  { icon: "mail" as SchoolIconName, title: "Secretaria escolar", text: "Atendimento à comunidade" },
 ];
 
 const aboutPoints = [
@@ -84,10 +51,10 @@ const aboutPoints = [
 ];
 
 const impactStats = [
-  { icon: "calendar" as const, value: "70", label: "Anos de história" },
-  { icon: "people" as const, value: "1.226", label: "Estudantes em 2026" },
-  { icon: "book" as const, value: "41", label: "Turmas em atividade" },
-  { icon: "clock" as const, value: "3", label: "Turnos de atendimento" },
+  { icon: "calendar" as SchoolIconName, value: "70", label: "Anos de história" },
+  { icon: "users" as SchoolIconName, value: "1.226", label: "Estudantes em 2026" },
+  { icon: "book" as SchoolIconName, value: "41", label: "Turmas em atividade" },
+  { icon: "clock" as SchoolIconName, value: "3", label: "Turnos de atendimento" },
 ];
 
 const highlights = [
@@ -123,42 +90,10 @@ const quickLinks = [
   { marker: "Arquivos", title: "Documentos e formulários", href: "/documentos" },
 ];
 
-function Icon({ name, className = "h-8 w-8" }: { name: IconName; className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={className}
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth="1.8"
-    >
-      <path d={iconPaths[name]} />
-    </svg>
-  );
-}
-
-function ArrowIcon() {
-  return (
-    <svg aria-hidden="true" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-    </svg>
-  );
-}
-
 export default function Home() {
   return (
     <div className="bg-[#f1f4ee] text-[#071f18]">
       <section className="hero-shell relative isolate overflow-hidden bg-[#f4f7f1]">
-        <Image
-          src="/logo-eao.png"
-          alt=""
-          width={420}
-          height={420}
-          className="school-crest-mark pointer-events-none absolute -left-24 top-16 z-[1] hidden opacity-[0.045] lg:block"
-        />
         <div className="hero-photo hidden lg:block">
           <Image
             src="/escola.png"
@@ -173,11 +108,6 @@ export default function Home() {
 
         <div className="relative z-10 mx-auto grid max-w-[1536px] gap-8 px-6 pb-[96px] pt-8 sm:px-10 lg:min-h-[648px] lg:grid-cols-[0.41fr_0.59fr] lg:items-center lg:px-[92px] lg:pb-[100px] lg:pt-8">
           <div className="hero-copy max-w-[560px]">
-            <div className="hero-kicker mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-[#0b3f2e]/15 bg-white/60 px-3 py-2 text-[11px] font-black uppercase tracking-[0.16em] text-[#0b3f2e] shadow-sm backdrop-blur">
-              <span className="h-2 w-2 rounded-full bg-[#43874c]" />
-              <span className="hidden truncate sm:inline">Escola pública estadual • Santa Cruz do Sul/RS</span>
-              <span className="sm:hidden">EAO • Santa Cruz do Sul/RS</span>
-            </div>
             <div className="mobile-hero-panel mb-6 lg:hidden">
               <Image
                 src="/escola.png"
@@ -194,7 +124,7 @@ export default function Home() {
                   <Image src="/logo-eao.png" alt="" fill sizes="40px" className="object-contain" />
                 </span>
                 <span>
-                  <span className="block text-[10px] font-black uppercase tracking-[0.12em] text-[#43874c]">
+                  <span className="block text-xs font-black uppercase text-[#43874c]">
                     EAO
                   </span>
                   <span className="block text-xs font-black uppercase leading-3">
@@ -205,13 +135,13 @@ export default function Home() {
               <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
                 <div className="flex items-end justify-between gap-3">
                   <div>
-                    <p className="text-[11px] font-black uppercase tracking-[0.16em] text-[#8fbd58]">
+                    <p className="text-xs font-black uppercase text-[#b7d889]">
                       Desde
                     </p>
                     <p className="text-4xl font-black leading-none">1956</p>
                   </div>
                   <div className="max-w-[150px] rounded-md border border-white/20 bg-white/10 px-3 py-2 text-right backdrop-blur">
-                    <p className="text-[10px] font-black uppercase tracking-[0.12em] text-white/72">
+                    <p className="text-xs font-black uppercase text-white/72">
                       Santa Cruz do Sul
                     </p>
                     <p className="text-xs font-black uppercase">Travessa Sergipe, 145</p>
@@ -228,51 +158,10 @@ export default function Home() {
               preparados para os desafios do amanhã.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/sobre"
-                className="btn-lift inline-flex items-center justify-center gap-3 rounded-md bg-[#43874c] px-6 py-[13px] text-sm font-black uppercase text-white shadow-sm transition hover:bg-[#0b3f2e]"
-              >
-                <ArrowIcon />
-                Conheça nossa escola
-              </Link>
-              <Link
-                href="/contato"
-                className="btn-lift inline-flex items-center justify-center rounded-md border border-[#0b3f2e]/30 bg-white/45 px-6 py-[13px] text-sm font-black uppercase text-[#0b3f2e] backdrop-blur transition hover:bg-white"
-              >
+              <ActionLink href="/sobre">Conheça nossa escola</ActionLink>
+              <ActionLink href="/contato" variant="secondary">
                 Fale com a secretaria
-              </Link>
-            </div>
-            <div className="mt-8 grid max-w-[520px] grid-cols-3 gap-2 sm:gap-3">
-              {[
-                ["EAO", "Nossa marca"],
-                ["1956", "Fundação"],
-                ["RS", "Santa Cruz"],
-              ].map(([value, label]) => (
-                <div key={value} className="identity-chip rounded-md border border-[#0b3f2e]/12 bg-white/58 p-2 shadow-sm backdrop-blur sm:p-3">
-                  <span className="block text-lg font-black uppercase leading-none text-[#0b3f2e] sm:text-xl">
-                    {value}
-                  </span>
-                  <span className="mt-1 block text-[9px] font-bold uppercase leading-3 text-[#0b3f2e]/62 sm:text-[11px] sm:leading-4">
-                    {label}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="campus-seal pointer-events-none absolute bottom-24 right-[7%] hidden w-[250px] rounded-lg border border-white/45 bg-white/72 p-4 text-[#0b3f2e] shadow-[0_18px_42px_rgba(6,46,34,0.18)] backdrop-blur-md lg:block">
-            <div className="flex items-center gap-3">
-              <span className="relative h-12 w-12 shrink-0">
-                <Image src="/logo-eao.png" alt="" fill sizes="48px" className="object-contain" />
-              </span>
-              <span>
-                <span className="block text-[11px] font-black uppercase tracking-[0.16em] text-[#43874c]">
-                  Desde 1956
-                </span>
-                <span className="block text-sm font-black uppercase leading-4">
-                  Ernesto Alves de Oliveira
-                </span>
-              </span>
+              </ActionLink>
             </div>
           </div>
         </div>
@@ -290,7 +179,7 @@ export default function Home() {
               ].join(" ")}
             >
               <span className="grid h-[78px] w-[78px] place-items-center rounded-full bg-[#eef6e9] text-[#0b3f2e] transition group-hover:scale-105 group-hover:bg-[#0b3f2e] group-hover:text-white">
-                <Icon name={card.icon} />
+                <SchoolIcon name={card.icon} className="h-8 w-8" />
               </span>
               <span>
                 <span className="block text-lg font-black uppercase leading-6 text-slate-950">
@@ -298,7 +187,7 @@ export default function Home() {
                 </span>
                 <span className="mt-3 block text-sm leading-6 text-slate-600">{card.text}</span>
                 <span className="mt-5 inline-flex items-center gap-3 text-sm font-black text-[#0b3f2e]">
-                  Saiba mais <ArrowIcon />
+                  Saiba mais <SchoolIcon name="arrow" className="h-4 w-4" />
                 </span>
               </span>
             </Link>
@@ -315,7 +204,7 @@ export default function Home() {
                 className="grid min-h-[128px] grid-cols-[3rem_1fr] items-start gap-3 rounded-md border border-white/10 bg-white/[0.04] p-4 min-[420px]:grid-cols-[3.5rem_1fr] min-[420px]:gap-4"
               >
                 <span className="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white min-[420px]:h-12 min-[420px]:w-12">
-                  <Icon name={item.icon} className="h-7 w-7" />
+                  <SchoolIcon name={item.icon} className="h-7 w-7" />
                 </span>
                 <span className="min-w-0">
                   <span className="block">
@@ -343,7 +232,7 @@ export default function Home() {
           <div className="flex flex-col justify-center rounded-md border border-white/10 bg-white/[0.04] p-5">
             <div className="flex items-center gap-3">
               <span className="grid h-11 w-11 place-items-center rounded-full bg-[#8fbd58] text-[#062e22]">
-                <Icon name="calendar" className="h-6 w-6" />
+                <SchoolIcon name="calendar" className="h-6 w-6" />
               </span>
               <div>
                 <p className="text-sm font-black uppercase">Cardápio escolar</p>
@@ -358,7 +247,7 @@ export default function Home() {
               className="mt-5 inline-flex min-h-11 items-center justify-between rounded-md bg-white px-4 text-sm font-black text-[#0b3f2e] transition hover:bg-[#8fbd58]"
             >
               Consultar agora
-              <ArrowIcon />
+              <SchoolIcon name="arrow" className="h-4 w-4" />
             </Link>
           </div>
         </div>
@@ -369,7 +258,7 @@ export default function Home() {
           {contacts.map((item) => (
             <div key={item.title} className="flex items-center gap-4">
               <span className="grid h-12 w-12 place-items-center rounded-full bg-white text-[#43874c]">
-                <Icon name={item.icon} className="h-6 w-6" />
+                <SchoolIcon name={item.icon} className="h-6 w-6" />
               </span>
               <span>
                 <span className="block text-sm font-black">{item.title}</span>
@@ -402,7 +291,7 @@ export default function Home() {
             <div className="relative min-h-[430px] overflow-hidden rounded-lg">
               <Image src="/images/escola/campus-frente-02.jpg" alt="Fachada e jardim da Escola Ernesto Alves de Oliveira" fill sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" />
               <div className="absolute bottom-6 left-6 w-52 rounded-lg bg-[#0b3f2e] p-6 text-white shadow-xl">
-                <Icon name="torch" className="h-8 w-8 text-[#8fbd58]" />
+                <SchoolIcon name="school" className="h-8 w-8 text-[#8fbd58]" />
                 <p className="mt-4 text-xs font-black uppercase text-white/70">Desde</p>
                 <p className="text-4xl font-black">1956</p>
                 <p className="mt-2 text-xs leading-5 text-white/75">Educando para a vida, preparando para o futuro.</p>
@@ -413,7 +302,7 @@ export default function Home() {
                 <Image src="/images/escola/campus-vertical-01.jpg" alt="Caminho interno e área verde da escola" fill sizes="220px" className="object-cover" />
               </div>
               <div className="relative min-h-[205px] overflow-hidden rounded-lg bg-[#eef6e9] p-6">
-                <Icon name="book" className="h-10 w-10 text-[#43874c]" />
+                <SchoolIcon name="book" className="h-10 w-10 text-[#43874c]" />
                 <p className="mt-5 text-lg font-black text-[#0b3f2e]">Aprendizagem, convivência e comunidade no mesmo projeto.</p>
               </div>
             </div>
@@ -434,7 +323,7 @@ export default function Home() {
               {aboutPoints.map((point) => (
                 <div key={point} className="flex items-start gap-3 text-sm font-bold leading-6 text-slate-800">
                   <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#43874c] text-white">
-                    <Icon name="check" className="h-3.5 w-3.5" />
+                    <SchoolIcon name="check" className="h-3.5 w-3.5" />
                   </span>
                   {point}
                 </div>
@@ -444,7 +333,7 @@ export default function Home() {
               href="/sobre"
               className="mt-8 inline-flex items-center gap-3 rounded-md border border-[#0b3f2e]/25 px-5 py-3 text-sm font-black uppercase text-[#0b3f2e] transition hover:bg-[#0b3f2e] hover:text-white"
             >
-              Saiba mais sobre nossa escola <ArrowIcon />
+              Saiba mais sobre nossa escola <SchoolIcon name="arrow" className="h-4 w-4" />
             </Link>
           </div>
         </div>
@@ -454,7 +343,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:px-8 md:grid-cols-2 lg:grid-cols-4">
           {impactStats.map((item) => (
             <div key={item.label} className="flex items-center gap-5 border-white/15 lg:border-r lg:last:border-r-0">
-              <Icon name={item.icon} className="h-10 w-10 text-white/80" />
+              <SchoolIcon name={item.icon} className="h-10 w-10 text-white/80" />
               <div>
                 <p className="text-3xl font-black">{item.value}</p>
                 <p className="text-xs font-black uppercase text-white/70">{item.label}</p>
@@ -472,7 +361,7 @@ export default function Home() {
               <div className="mt-3 h-1 w-20 rounded-full bg-[#43874c]" />
             </div>
             <Link href="/noticias" className="inline-flex min-h-11 items-center gap-3 text-sm font-black uppercase text-[#0b3f2e]">
-              Ver informações úteis <ArrowIcon />
+              Ver informações úteis <SchoolIcon name="arrow" className="h-4 w-4" />
             </Link>
           </div>
 
@@ -482,16 +371,16 @@ export default function Home() {
                 <article key={item.title} className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
                   <div className="relative h-44">
                     <Image src={item.image} alt="" fill sizes="(max-width: 1024px) 100vw, 28vw" className="object-cover" />
-                    <span className="absolute bottom-3 left-3 rounded-md bg-[#43874c] px-3 py-1 text-[11px] font-black uppercase text-white">
+                    <span className="absolute bottom-3 left-3 rounded-md bg-[#43874c] px-3 py-1 text-xs font-black uppercase text-white">
                       {item.tag}
                     </span>
                   </div>
                   <div className="p-5">
-                    <p className="text-[11px] font-black uppercase text-slate-500">{item.meta}</p>
+                    <p className="text-xs font-black uppercase text-slate-500">{item.meta}</p>
                     <h3 className="mt-2 text-xl font-black text-slate-950">{item.title}</h3>
                     <p className="mt-3 text-sm leading-6 text-slate-600">{item.text}</p>
                     <Link href={item.href} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-black text-[#0b3f2e]">
-                      Acessar <ArrowIcon />
+                      Acessar <SchoolIcon name="arrow" className="h-4 w-4" />
                     </Link>
                   </div>
                 </article>
@@ -501,7 +390,7 @@ export default function Home() {
             <aside className="grid gap-5">
               <div className="rounded-lg bg-[#0b3f2e] p-5 text-white shadow-sm">
                 <div className="flex items-center gap-3">
-                  <Icon name="calendar" className="h-6 w-6" />
+                  <SchoolIcon name="calendar" className="h-6 w-6" />
                   <h3 className="font-black uppercase">Acesso rápido</h3>
                 </div>
                 <p className="mt-5 text-xs font-black uppercase text-[#8fbd58]">Informações úteis</p>
@@ -517,7 +406,7 @@ export default function Home() {
                     </Link>
                   ))}
                 </div>
-                <Link href="/estudantes" className="mt-5 block rounded-md bg-white px-4 py-3 text-center text-xs font-black uppercase text-[#0b3f2e]">
+                <Link href="/estudantes" className="mt-5 flex min-h-11 items-center justify-center rounded-md bg-white px-4 py-3 text-center text-xs font-black uppercase text-[#0b3f2e]">
                   Área dos estudantes
                 </Link>
               </div>
@@ -530,7 +419,7 @@ export default function Home() {
                     Consulte pelo celular o que será servido em cada dia.
                   </p>
                   <Link href="/cardapio" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-md border border-white/25 px-4 text-xs font-black uppercase">
-                    Ver cardápio <ArrowIcon />
+                    Ver cardápio <SchoolIcon name="arrow" className="h-4 w-4" />
                   </Link>
                 </div>
               </div>
