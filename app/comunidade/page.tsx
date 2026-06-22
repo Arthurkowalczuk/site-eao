@@ -1,4 +1,14 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import PageHero from "../components/PageHero";
+import SchoolIcon from "../components/SchoolIcon";
+
+export const metadata: Metadata = {
+  title: "Comunidade Escolar | Escola Ernesto Alves",
+  description:
+    "Conheça os espaços de participação, projetos e iniciativas que aproximam escola, estudantes e famílias.",
+};
 
 const participation = [
   {
@@ -25,29 +35,46 @@ const projects = [
 export default function Comunidade() {
   return (
     <div className="bg-[#f7faf7]">
-      <section className="inner-hero">
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-          <p className="text-sm font-black uppercase text-[#8fbd58]">Comunidade</p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-black leading-tight">
-            Escola, família e estudantes participando juntos.
-          </h1>
-          <p className="mt-5 max-w-3xl text-base leading-8 text-white/78">
-            A vida escolar se fortalece quando todos participam: conselho,
-            famílias, estudantes, equipe pedagógica e parceiros da comunidade.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        label="Comunidade"
+        title="Escola, família e estudantes participando juntos."
+        description="A vida escolar se fortalece quando todos participam: conselho, famílias, estudantes, equipe pedagógica e parceiros da comunidade."
+        image="/images/escola/campus-caminho.jpg"
+        imageAlt="Caminho arborizado no pátio da Escola Ernesto Alves"
+        imagePosition="center 54%"
+      />
 
-      <section className="py-16">
-        <div className="mx-auto grid max-w-7xl gap-5 px-4 sm:px-6 lg:grid-cols-3">
-          {participation.map((item) => (
-            <article key={item.title} className="rounded-lg border border-slate-200 bg-white p-7 shadow-sm">
-              <h2 className="text-2xl font-black leading-tight text-slate-950">
-                {item.title}
-              </h2>
-              <p className="mt-4 text-sm leading-7 text-slate-700">{item.text}</p>
-            </article>
-          ))}
+      <section className="bg-white py-16 sm:py-20">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:items-stretch">
+          <div className="relative min-h-[360px] overflow-hidden rounded-lg sm:min-h-[420px]">
+            <Image
+              src="/images/escola/campus-caminho.jpg"
+              alt="Caminho arborizado no pátio da Escola Ernesto Alves"
+              fill
+              sizes="(max-width: 1024px) 100vw, 52vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="divide-y divide-[var(--color-border)]">
+            {participation.map((item) => (
+              <article
+                key={item.title}
+                className="grid grid-cols-[2.75rem_1fr] gap-4 py-6 first:pt-0 last:pb-0 lg:first:pt-6 lg:last:pb-6"
+              >
+                <span className="grid h-11 w-11 place-items-center rounded-lg bg-[var(--color-canvas)] text-[var(--color-eao-leaf)]">
+                  <SchoolIcon name="users" />
+                </span>
+                <div>
+                  <h2 className="text-xl font-black text-[var(--color-ink)]">
+                    {item.title}
+                  </h2>
+                  <p className="mt-2 text-base leading-7 text-[var(--color-muted-ink)]">
+                    {item.text}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -86,7 +113,7 @@ export default function Comunidade() {
           </div>
           <Link
             href="/contato"
-            className="rounded-md bg-[#0b3f2e] px-5 py-3 text-center text-sm font-black text-white transition hover:bg-[#43874c]"
+            className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#0b3f2e] px-5 py-3 text-center text-sm font-black text-white transition duration-200 active:scale-[.98] hover:bg-[#43874c]"
           >
             Abrir contato
           </Link>
