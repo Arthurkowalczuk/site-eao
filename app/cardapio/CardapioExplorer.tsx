@@ -1,39 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import SchoolIcon from "../components/SchoolIcon";
 import { schoolMenu } from "./cardapio-data";
-
-function ArrowIcon({ direction }: { direction: "left" | "right" }) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={direction === "left" ? "h-5 w-5 rotate-180" : "h-5 w-5"}
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeWidth="2.2"
-    >
-      <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-    </svg>
-  );
-}
-
-function MealIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="h-6 w-6"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth="1.8"
-    >
-      <path d="M7 3v8m-3-8v5a3 3 0 0 0 6 0V3m-3 8v10M17 3v18m0-18c2.2 1.4 3 3.7 3 6.5V12h-3" />
-    </svg>
-  );
-}
 
 export default function CardapioExplorer() {
   const [weekIndex, setWeekIndex] = useState(0);
@@ -72,7 +41,7 @@ export default function CardapioExplorer() {
                 aria-pressed={weekIndex === index}
                 onClick={() => setWeekIndex(index)}
                 className={[
-                  "min-h-11 min-w-11 rounded-[4px] px-2 text-xs font-black uppercase transition sm:px-4",
+                  "min-h-11 min-w-11 rounded-[4px] px-2 text-xs font-black uppercase transition duration-200 active:scale-[.98] sm:px-4",
                   weekIndex === index
                     ? "bg-[#0b3f2e] text-white shadow-sm"
                     : "text-[#0b3f2e]/65 hover:bg-[#eef6e9] hover:text-[#0b3f2e]",
@@ -96,13 +65,13 @@ export default function CardapioExplorer() {
               aria-pressed={dayIndex === index}
               onClick={() => setDayIndex(index)}
               className={[
-                "min-h-14 rounded-md border px-1 text-center transition sm:px-3",
+                "min-h-14 rounded-md border px-1 text-center transition duration-200 active:scale-[.98] sm:px-3",
                 dayIndex === index
                   ? "border-[#43874c] bg-[#43874c] text-white shadow-sm"
                   : "border-[#0b3f2e]/10 bg-[#f8faf7] text-[#0b3f2e] hover:border-[#43874c]/50",
               ].join(" ")}
             >
-              <span className="block text-[11px] font-black uppercase sm:hidden">{day.short}</span>
+              <span className="block text-xs font-black uppercase sm:hidden">{day.short}</span>
               <span className="hidden text-xs font-black sm:block">{day.label}</span>
             </button>
           ))}
@@ -119,7 +88,7 @@ export default function CardapioExplorer() {
             <div className="relative">
               <div className="flex items-center gap-3">
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#8fbd58] text-[#062e22]">
-                  <MealIcon />
+                  <SchoolIcon name="meal" className="h-6 w-6" />
                 </span>
                 <div>
                   <p className="text-xs font-black uppercase tracking-[0.14em] text-[#8fbd58]">
@@ -150,10 +119,10 @@ export default function CardapioExplorer() {
                   type="button"
                   onClick={() => moveDay(-1)}
                   disabled={firstDay}
-                  className="grid h-11 w-11 place-items-center rounded-md border border-white/15 text-white transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
+                  className="grid h-11 w-11 place-items-center rounded-md border border-white/15 text-white transition duration-200 active:scale-[.98] hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
                   aria-label="Ver dia anterior"
                 >
-                  <ArrowIcon direction="left" />
+                  <SchoolIcon name="arrow" className="h-5 w-5 rotate-180" />
                 </button>
                 <p className="text-center text-xs font-bold uppercase tracking-[0.08em] text-white/55">
                   1 refeição por dia
@@ -162,10 +131,10 @@ export default function CardapioExplorer() {
                   type="button"
                   onClick={() => moveDay(1)}
                   disabled={lastDay}
-                  className="grid h-11 w-11 place-items-center rounded-md border border-white/15 text-white transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
+                  className="grid h-11 w-11 place-items-center rounded-md border border-white/15 text-white transition duration-200 active:scale-[.98] hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
                   aria-label="Ver próximo dia"
                 >
-                  <ArrowIcon direction="right" />
+                  <SchoolIcon name="arrow" className="h-5 w-5" />
                 </button>
               </div>
             </div>
@@ -195,7 +164,7 @@ export default function CardapioExplorer() {
               className="inline-flex min-h-12 items-center justify-center gap-3 rounded-md border border-[#0b3f2e]/20 px-4 text-sm font-black text-[#0b3f2e] transition hover:bg-[#0b3f2e] hover:text-white"
             >
               Abrir documento oficial
-              <ArrowIcon direction="right" />
+              <SchoolIcon name="arrow" className="h-5 w-5" />
             </a>
           </aside>
         </div>

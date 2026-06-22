@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageHero from "../components/PageHero";
+import SchoolIcon from "../components/SchoolIcon";
 import { schoolDocuments } from "../data/school";
 
 export const metadata: Metadata = {
@@ -7,27 +9,20 @@ export const metadata: Metadata = {
   description: "Documentos, formulários, horários e calendário escolar de 2026.",
 };
 
-function Arrow() {
-  return <span aria-hidden="true" className="text-lg leading-none">↗</span>;
-}
-
 export default function DocumentosPage() {
   const familyDocuments = schoolDocuments.filter((item) => item.audience === "Estudantes e famílias");
   const communityDocuments = schoolDocuments.filter((item) => item.audience === "Comunidade escolar");
 
   return (
     <div className="bg-[#f4f7f1]">
-      <section className="inner-hero">
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-          <p className="text-sm font-black uppercase text-[#8fbd58]">Documentos e formulários</p>
-          <h1 className="mt-3 max-w-4xl text-4xl font-black leading-tight sm:text-5xl">
-            Arquivos oficiais organizados para encontrar sem demora.
-          </h1>
-          <p className="mt-5 max-w-3xl text-base leading-8 text-white/78">
-            Calendário, horários, cardápio, formulários e orientações pedagógicas do ano letivo de 2026.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        label="Documentos e formulários"
+        title="Arquivos oficiais organizados para encontrar sem demora."
+        description="Calendário, horários, cardápio, formulários e orientações pedagógicas do ano letivo de 2026."
+        image="/images/escola/campus-vertical-01.jpg"
+        imageAlt="Área verde e caminho interno da Escola Ernesto Alves"
+        imagePosition="center 42%"
+      />
 
       <section className="py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -48,7 +43,7 @@ export default function DocumentosPage() {
                   rel="noreferrer"
                   className="group grid min-h-28 grid-cols-[3.25rem_1fr_auto] items-center gap-4 px-4 py-5 transition hover:bg-[#eef6e9] sm:px-6"
                 >
-                  <span className="grid h-12 w-12 place-items-center rounded-md bg-[#062e22] text-[10px] font-black text-white">
+                  <span className="grid h-12 w-12 place-items-center rounded-md bg-[#062e22] text-xs font-black text-white">
                     {document.format}
                   </span>
                   <span>
@@ -56,7 +51,7 @@ export default function DocumentosPage() {
                     <span className="mt-1 block text-sm leading-6 text-slate-600">{document.description}</span>
                   </span>
                   <span className="grid h-10 w-10 place-items-center rounded-full border border-[#0b3f2e]/15 text-[#0b3f2e] transition group-hover:border-[#43874c] group-hover:bg-[#43874c] group-hover:text-white">
-                    <Arrow />
+                    <SchoolIcon name="arrow" className="h-5 w-5 -rotate-45" />
                   </span>
                 </a>
               ))}
@@ -86,7 +81,7 @@ export default function DocumentosPage() {
                     <h3 className="mt-2 text-xl font-black text-slate-950">{document.title}</h3>
                     <p className="mt-3 text-sm leading-7 text-slate-600">{document.description}</p>
                   </div>
-                  <Arrow />
+                  <SchoolIcon name="arrow" className="h-5 w-5 -rotate-45" />
                 </div>
               </a>
             ))}

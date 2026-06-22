@@ -39,7 +39,7 @@ export default function ScheduleExplorer() {
                 aria-pressed={shift === item}
                 onClick={() => chooseShift(item)}
                 className={[
-                  "min-h-11 rounded-[4px] px-3 text-xs font-black uppercase transition sm:px-5",
+                  "min-h-11 rounded-[4px] px-3 text-xs font-black uppercase transition duration-200 active:scale-[.98] sm:px-5",
                   shift === item
                     ? "bg-[#062e22] text-white"
                     : "text-[#0b3f2e]/65 hover:bg-[#f4f7f1] hover:text-[#0b3f2e]",
@@ -61,7 +61,7 @@ export default function ScheduleExplorer() {
               aria-pressed={selectedStage === item}
               onClick={() => setStage(item)}
               className={[
-                "min-h-12 rounded-md border px-4 text-left text-sm font-black transition",
+                "min-h-12 rounded-md border px-4 text-left text-sm font-black transition duration-200 active:scale-[.98]",
                 selectedStage === item
                   ? "border-[#43874c] bg-[#43874c] text-white"
                   : "border-[#0b3f2e]/10 bg-[#f8faf7] text-[#0b3f2e] hover:border-[#43874c]/45",

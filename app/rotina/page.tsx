@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import PageHero from "../components/PageHero";
 import { accessSchedules, calendarEvents, trimesterDates } from "../data/school";
 import ScheduleExplorer from "./ScheduleExplorer";
 
@@ -51,17 +52,14 @@ const scheduleImages = [
 export default function RotinaPage() {
   return (
     <div className="bg-[#f4f7f1]">
-      <section className="inner-hero">
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-          <p className="text-sm font-black uppercase text-[#8fbd58]">Rotina escolar 2026</p>
-          <h1 className="mt-3 max-w-4xl text-4xl font-black leading-tight sm:text-5xl">
-            Horários e datas importantes, sem precisar procurar em vários avisos.
-          </h1>
-          <p className="mt-5 max-w-3xl text-base leading-8 text-white/78">
-            Consulte entrada e saída, períodos de aula, calendário letivo e materiais oficiais em um só lugar.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        label="Rotina escolar 2026"
+        title="Horários e datas importantes, sem precisar procurar em vários avisos."
+        description="Consulte entrada e saída, períodos de aula, calendário letivo e materiais oficiais em um só lugar."
+        image="/images/escola/campus-frente-02.jpg"
+        imageAlt="Fachada e pátio da Escola Ernesto Alves"
+        imagePosition="center 52%"
+      />
 
       <section className="border-b border-[#0b3f2e]/10 bg-white py-8">
         <div className="mx-auto grid max-w-7xl grid-cols-3 gap-2 px-4 sm:px-6">
@@ -72,7 +70,7 @@ export default function RotinaPage() {
           ].map(([value, label]) => (
             <div key={label} className="border border-[#0b3f2e]/10 bg-[#f4f7f1] p-4 sm:p-5">
               <p className="text-xl font-black text-[#062e22] sm:text-3xl">{value}</p>
-              <p className="mt-1 text-[10px] font-black uppercase leading-4 text-slate-500 sm:text-xs">{label}</p>
+              <p className="mt-1 text-xs font-black uppercase leading-4 text-slate-500">{label}</p>
             </div>
           ))}
         </div>

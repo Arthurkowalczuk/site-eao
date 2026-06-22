@@ -1,5 +1,14 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import PageHero from "../components/PageHero";
+import SchoolIcon, { type SchoolIconName } from "../components/SchoolIcon";
+
+export const metadata: Metadata = {
+  title: "Estudantes e Famílias | Escola Ernesto Alves",
+  description:
+    "Acesse rotina, cardápio, documentos, avaliações e informações para estudantes e famílias da Escola Ernesto Alves.",
+};
 
 const services = [
   {
@@ -7,28 +16,28 @@ const services = [
     title: "Rotina escolar",
     text: "Entrada, saída, períodos de aula e calendário letivo.",
     href: "/rotina",
-    marker: "01",
+    icon: "clock" as SchoolIconName,
   },
   {
     eyebrow: "Alimentação",
     title: "Cardápio 2026",
     text: "Refeições organizadas por semana e dia.",
     href: "/cardapio",
-    marker: "02",
+    icon: "meal" as SchoolIconName,
   },
   {
     eyebrow: "Arquivos oficiais",
     title: "Documentos",
     text: "Formulários, horários e calendário para consulta.",
     href: "/documentos",
-    marker: "03",
+    icon: "document" as SchoolIconName,
   },
   {
     eyebrow: "Atendimento",
     title: "Secretaria",
     text: "Telefones, WhatsApp, endereço e orientações.",
     href: "/contato",
-    marker: "04",
+    icon: "phone" as SchoolIconName,
   },
 ];
 
@@ -61,17 +70,14 @@ const uniformReasons = [
 export default function Estudantes() {
   return (
     <div className="bg-[#f4f7f1]">
-      <section className="inner-hero">
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-          <p className="text-sm font-black uppercase text-[#8fbd58]">Estudantes e famílias</p>
-          <h1 className="mt-3 max-w-4xl text-4xl font-black leading-tight sm:text-5xl">
-            Tudo o que ajuda a acompanhar o ano letivo.
-          </h1>
-          <p className="mt-5 max-w-3xl text-base leading-8 text-white/78">
-            Informações oficiais sobre rotina, alimentação, documentos, calendário e convivência escolar.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        label="Estudantes e famílias"
+        title="Tudo o que ajuda a acompanhar o ano letivo."
+        description="Informações oficiais sobre rotina, alimentação, documentos, calendário e convivência escolar."
+        image="/images/escola/campus-jardim.jpg"
+        imageAlt="Jardim e área de convivência da Escola Ernesto Alves"
+        imagePosition="center 58%"
+      />
 
       <section className="border-b border-[#0b3f2e]/10 bg-white py-6">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 sm:px-6 md:flex-row md:items-center md:justify-between">
@@ -107,7 +113,9 @@ export default function Estudantes() {
                   index === 1 ? "md:border-r-0 xl:border-r" : "md:border-r",
                 ].join(" ")}
               >
-                <span className="text-4xl font-black text-[#0b3f2e]/10 transition group-hover:text-[#43874c]/25">{service.marker}</span>
+                <span className="grid h-12 w-12 place-items-center rounded-lg bg-[#eef6e9] text-[#0b3f2e] transition group-hover:bg-[#0b3f2e] group-hover:text-white">
+                  <SchoolIcon name={service.icon} className="h-6 w-6" />
+                </span>
                 <p className="mt-8 text-xs font-black uppercase tracking-[0.12em] text-[#43874c]">{service.eyebrow}</p>
                 <h3 className="mt-2 text-2xl font-black text-slate-950">{service.title}</h3>
                 <p className="mt-3 text-sm leading-6 text-slate-600">{service.text}</p>
@@ -151,7 +159,7 @@ export default function Estudantes() {
               sizes="(max-width: 1024px) 100vw, 46vw"
               className="object-cover"
             />
-            <div className="absolute bottom-5 left-5 right-5 border border-white/10 bg-[#062e22]/94 p-5 text-white backdrop-blur-sm">
+            <div className="absolute bottom-5 left-5 right-5 bg-[#062e22]/94 p-5 text-white backdrop-blur-sm">
               <p className="text-xs font-black uppercase tracking-[0.12em] text-[#8fbd58]">Convivência</p>
               <p className="mt-2 text-lg font-black">Cuidar da escola também é cuidar de quem convive nela.</p>
             </div>
@@ -198,7 +206,13 @@ export default function Estudantes() {
                 A organização semanal das turmas 11, 21, 31, 12, 22 e 32 está disponível para consulta.
               </p>
             </div>
-            <a href="/images/escola/horario-pracinha-2026.jpg" target="_blank" className="relative aspect-[4/3] overflow-hidden border border-[#0b3f2e]/10 bg-white">
+            <a
+              href="/images/escola/horario-pracinha-2026.jpg"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Abrir imagem ampliada do horário da pracinha"
+              className="relative aspect-[4/3] overflow-hidden border border-[#0b3f2e]/10 bg-white"
+            >
               <Image src="/images/escola/horario-pracinha-2026.jpg" alt="Horário da pracinha no recreio para os anos iniciais" fill sizes="220px" className="object-contain p-2" />
             </a>
           </div>
