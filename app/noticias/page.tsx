@@ -1,21 +1,26 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import PageHero from "../components/PageHero";
 import { calendarEvents } from "../data/school";
+
+export const metadata: Metadata = {
+  title: "Agenda Escolar 2026 | Escola Ernesto Alves",
+  description:
+    "Consulte eventos, reuniões, recessos e datas oficiais do calendário escolar de 2026.",
+};
 
 export default function Noticias() {
   return (
     <div className="bg-[#f4f7f1]">
-      <section className="inner-hero">
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-          <p className="text-sm font-black uppercase text-[#8fbd58]">Agenda e comunicados</p>
-          <h1 className="mt-3 max-w-4xl text-4xl font-black leading-tight sm:text-5xl">
-            Datas que movimentam a comunidade escolar em 2026.
-          </h1>
-          <p className="mt-5 max-w-3xl text-base leading-8 text-white/78">
-            Eventos, reuniões, atividades e marcos do calendário oficial da escola.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        label="Agenda e comunicados"
+        title="Datas que movimentam a comunidade escolar em 2026."
+        description="Eventos, reuniões, atividades e marcos do calendário oficial da escola."
+        image="/images/escola/campus-frente-02.jpg"
+        imageAlt="Fachada e área externa da Escola Ernesto Alves"
+        imagePosition="center 64%"
+      />
 
       <section className="border-b border-[#0b3f2e]/10 bg-white py-12">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">

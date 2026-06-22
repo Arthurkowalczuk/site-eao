@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import PageHero from "../components/PageHero";
 import { evaluationBreakdown, stageStats, transversalThemes } from "../data/school";
+
+export const metadata: Metadata = {
+  title: "Ensino | Escola Ernesto Alves",
+  description:
+    "Conheça as etapas de ensino, critérios de avaliação, projetos e organização pedagógica da Escola Ernesto Alves.",
+};
 
 const support = [
   "Direção e financeiro",
@@ -13,17 +21,15 @@ const support = [
 export default function Ensino() {
   return (
     <div className="bg-[#f4f7f1]">
-      <section className="inner-hero">
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-          <p className="text-sm font-black uppercase text-[#8fbd58]">Ensino</p>
-          <h1 className="mt-3 max-w-4xl text-4xl font-black leading-tight sm:text-5xl">
-            Uma escola ampla, organizada e presente em cada etapa.
-          </h1>
-          <p className="mt-5 max-w-3xl text-base leading-8 text-white/78">
-            Ensino Fundamental e Ensino Médio distribuídos em 41 turmas e três turnos no ano letivo de 2026.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        label="Ensino"
+        title="Uma escola ampla, organizada e presente em cada etapa."
+        description="Ensino Fundamental e Ensino Médio distribuídos em 41 turmas e três turnos no ano letivo de 2026."
+        image="/images/escola/campus-caminho.jpg"
+        imageAlt="Caminho arborizado no pátio da Escola Ernesto Alves"
+        imagePosition="center 52%"
+        compact
+      />
 
       <section className="border-b border-[#0b3f2e]/10 bg-white py-12">
         <div className="mx-auto grid max-w-7xl gap-3 px-4 sm:px-6 md:grid-cols-3">
@@ -64,14 +70,12 @@ export default function Ensino() {
             </div>
             <div className="divide-y divide-[#0b3f2e]/10">
               {evaluationBreakdown.map((item) => (
-                <div key={item.label} className="p-5 sm:px-6">
-                  <div className="flex items-center justify-between gap-4 text-sm">
-                    <span className="font-bold text-slate-700">{item.label}</span>
-                    <span className="font-black text-[#062e22]">{item.value}</span>
-                  </div>
-                  <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#e5ebe3]">
-                    <div className="h-full rounded-full bg-[#43874c]" style={{ width: item.width }} />
-                  </div>
+                <div
+                  key={item.label}
+                  className="grid grid-cols-[1fr_auto] items-baseline gap-5 px-5 py-4 sm:px-6"
+                >
+                  <span className="font-bold text-slate-700">{item.label}</span>
+                  <strong className="tabular-nums text-[#0b3f2e]">{item.value}</strong>
                 </div>
               ))}
             </div>

@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import PageHero from "../components/PageHero";
 import { managementTeam } from "../data/school";
+
+export const metadata: Metadata = {
+  title: "A Escola | 70 Anos da Ernesto Alves",
+  description:
+    "Conheça a história, a equipe diretiva e a identidade da Escola Estadual Ernesto Alves de Oliveira.",
+};
 
 const timeline = [
   {
@@ -67,18 +75,14 @@ const patronFacts = [
 export default function Sobre() {
   return (
     <div className="bg-[#f7faf7]">
-      <section className="inner-hero">
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-          <p className="text-sm font-black uppercase text-[#8fbd58]">A escola</p>
-          <h1 className="mt-3 max-w-4xl text-4xl font-black leading-tight sm:text-5xl">
-            70 anos de educação pública e presença na comunidade.
-          </h1>
-          <p className="mt-5 max-w-3xl text-base leading-8 text-white/78">
-            Uma trajetória iniciada em 1956, construída por estudantes,
-            profissionais, famílias e gerações de Santa Cruz do Sul.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        label="A escola"
+        title="70 anos de educação pública e presença na comunidade."
+        description="Uma trajetória iniciada em 1956, construída por estudantes, profissionais, famílias e gerações de Santa Cruz do Sul."
+        image="/images/escola/campus-frente-01.jpg"
+        imageAlt="Fachada e pátio da Escola Ernesto Alves"
+        imagePosition="center 48%"
+      />
 
       <section className="py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
