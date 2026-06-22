@@ -193,6 +193,7 @@ export default function Estudantes() {
             <a
               href="/documentos/requerimento-avaliacao-atrasada-2026.pdf"
               target="_blank"
+              rel="noreferrer"
               className="mt-6 inline-flex min-h-12 items-center rounded-md bg-[#062e22] px-5 text-sm font-black text-white transition hover:bg-[#43874c]"
             >
               Abrir requerimento

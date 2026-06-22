@@ -54,6 +54,7 @@ export default function Ensino() {
             <a
               href="/documentos/instrumentos-avaliativos-2026.docx"
               target="_blank"
+              rel="noreferrer"
               className="mt-7 inline-flex min-h-12 items-center rounded-md bg-[#062e22] px-5 text-sm font-black text-white transition hover:bg-[#43874c]"
             >
               Baixar critérios completos
@@ -105,7 +106,7 @@ export default function Ensino() {
               </article>
             ))}
           </div>
-          <a href="/documentos/temas-transversais-2026.pdf" target="_blank" className="mt-6 inline-flex min-h-12 items-center rounded-md border border-[#0b3f2e]/20 px-5 text-sm font-black text-[#0b3f2e] transition hover:bg-[#0b3f2e] hover:text-white">
+          <a href="/documentos/temas-transversais-2026.pdf" target="_blank" rel="noreferrer" className="mt-6 inline-flex min-h-12 items-center rounded-md border border-[#0b3f2e]/20 px-5 text-sm font-black text-[#0b3f2e] transition hover:bg-[#0b3f2e] hover:text-white">
             Abrir normativa e cronograma
           </a>
         </div>

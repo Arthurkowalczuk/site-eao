@@ -123,6 +123,7 @@ export default function RotinaPage() {
           <a
             href="/documentos/horarios-portoes-2026.pdf"
             target="_blank"
+            rel="noreferrer"
             className="mt-6 inline-flex min-h-12 items-center rounded-md border border-[#0b3f2e]/20 px-5 text-sm font-black text-[#0b3f2e] transition hover:bg-[#0b3f2e] hover:text-white"
           >
             Abrir logística oficial dos portões
@@ -157,6 +158,7 @@ export default function RotinaPage() {
             <a
               href="/documentos/calendario-escolar-2026.pdf"
               target="_blank"
+              rel="noreferrer"
               className="mt-6 inline-flex min-h-12 items-center rounded-md bg-[#062e22] px-5 text-sm font-black text-white transition hover:bg-[#43874c]"
             >
               Abrir calendário completo
@@ -191,7 +193,7 @@ export default function RotinaPage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {scheduleImages.map((item) => (
-              <a key={item.src} href={item.src} target="_blank" className="group overflow-hidden rounded-lg border border-white/10 bg-white/[0.05]">
+              <a key={item.src} href={item.src} target="_blank" rel="noreferrer" className="group overflow-hidden rounded-lg border border-white/10 bg-white/[0.05]">
                 <div className="relative aspect-[4/3] overflow-hidden bg-white">
                   <Image src={item.src} alt={item.alt} fill sizes="(max-width: 640px) 100vw, 25vw" className="object-contain p-2 transition duration-300 group-hover:scale-[1.025]" />
                 </div>

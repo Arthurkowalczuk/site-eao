@@ -43,7 +43,7 @@ export default function Noticias() {
               <Link href="/contato" className="inline-flex min-h-12 items-center rounded-md bg-[#062e22] px-5 text-sm font-black text-white transition hover:bg-[#43874c]">
                 Falar com a escola
               </Link>
-              <a href="/documentos/calendario-escolar-2026.pdf" target="_blank" className="inline-flex min-h-12 items-center rounded-md border border-[#0b3f2e]/20 px-5 text-sm font-black text-[#0b3f2e] transition hover:bg-[#eef6e9]">
+              <a href="/documentos/calendario-escolar-2026.pdf" target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center rounded-md border border-[#0b3f2e]/20 px-5 text-sm font-black text-[#0b3f2e] transition hover:bg-[#eef6e9]">
                 Calendário completo
               </a>
             </div>
