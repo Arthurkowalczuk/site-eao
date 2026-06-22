@@ -88,8 +88,8 @@ p {
 }
 
 ::selection {
-  background: #f2c94c;
-  color: #14201a;
+  background: var(--color-eao-soft);
+  color: var(--color-eao-deep);
 }
 
 .hero-photo {
@@ -145,8 +145,7 @@ p {
     linear-gradient(0deg, rgba(255, 255, 255, 0.1), transparent 45%);
 }
 
-.feature-card,
-.btn-lift {
+.feature-card {
   transition:
     transform 180ms ease,
     box-shadow 180ms ease,
@@ -155,8 +154,7 @@ p {
     color 180ms ease;
 }
 
-.feature-card:hover,
-.btn-lift:hover {
+.feature-card:hover {
   transform: translateY(-3px);
 }
 
@@ -244,36 +242,6 @@ p {
   }
 }
 
-.inner-hero {
-  position: relative;
-  overflow: hidden;
-  background-image: url("/escola.png");
-  background-position: center 52%;
-  background-size: cover;
-  color: white;
-  padding: 4.75rem 0 4.5rem;
-}
-
-.inner-hero::before {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background: rgba(6, 46, 34, 0.88);
-}
-
-.menu-hero {
-  background-image: url("/escola.jpeg");
-  background-position: center 58%;
-  background-size: cover;
-}
-
-.menu-hero::before {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background: rgba(6, 46, 34, 0.9);
-}
-
 @media (max-width: 640px) {
   .hero-shell {
     background-image:
@@ -281,9 +249,6 @@ p {
       linear-gradient(rgba(11, 63, 46, 0.025) 1px, transparent 1px);
   }
 
-  .inner-hero {
-    padding: 4rem 0 3.5rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
